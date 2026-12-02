@@ -20,7 +20,7 @@
    - `UIController.svelte.ts`
    - `ThemeController.svelte.ts`
 3. Контролери передаються через Svelte Context API (`setContext` / `getContext`) у кореневому макеті.
-4. Доступ до браузерного сховища суворо ізольований через фасад `$lib/services/storage.ts` з префіксом `seatwise_`.
+4. Доступ до браузерного сховища суворо ізольований через фасад `#lib/services/storage.ts` з префіксом `seatwise_`.
 
 ## Наслідки
 

@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { onMount, setContext } from 'svelte';
-	import { ThemeController } from '$lib/controllers/ThemeController.svelte';
-	import { UIController } from '$lib/controllers/UIController.svelte';
-	import { SeatingController } from '$lib/controllers/SeatingController.svelte';
-	import { errorLogger } from '$lib/services/errorLogger';
-	import Header from '$lib/components/ui/Header.svelte';
-	import SettingsModal from '$lib/components/ui/SettingsModal.svelte';
-	import ParticipantScheduleModal from '$lib/components/ui/ParticipantScheduleModal.svelte';
-	import ServiceLayer from '$lib/components/ui/ServiceLayer.svelte';
+	import { ThemeController } from '#lib/controllers/ThemeController.svelte.ts';
+	import { UIController } from '#lib/controllers/UIController.svelte.ts';
+	import { SeatingController } from '#lib/controllers/SeatingController.svelte.ts';
+	import { errorLogger } from '#lib/services/errorLogger.ts';
+	import Header from '#lib/components/ui/Header.svelte';
+	import SettingsModal from '#lib/components/ui/SettingsModal.svelte';
+	import ParticipantScheduleModal from '#lib/components/ui/ParticipantScheduleModal.svelte';
+	import ServiceLayer from '#lib/components/ui/ServiceLayer.svelte';
 	import '../app.css';
 
 	let { children } = $props();

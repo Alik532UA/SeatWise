@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { focusTrap } from '$lib/utils/focusTrap';
-	import { errorLogger, type ErrorEvent, type LogLevel } from '$lib/services/errorLogger';
-	import { buildLogReport } from '$lib/services/errorReport';
+	import { focusTrap } from '#lib/utils/focusTrap.ts';
+	import { errorLogger, type ErrorEvent, type LogLevel } from '#lib/services/errorLogger.ts';
+	import { buildLogReport } from '#lib/services/errorReport.ts';
 	import { Bug, Check, Copy, Info, Trash, Warning, WarningCircle, X } from 'phosphor-svelte';
 	import { onDestroy } from 'svelte';
 

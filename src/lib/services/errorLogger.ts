@@ -1,5 +1,5 @@
-import { browser, dev } from '$app/environment';
-import { APP_VERSION } from '$lib/config/version';
+import { browser, dev } from '$app/env';
+import { APP_VERSION } from '#lib/config/version.ts';
 import { redact } from './redact';
 import { sessionStore } from './storage';
 

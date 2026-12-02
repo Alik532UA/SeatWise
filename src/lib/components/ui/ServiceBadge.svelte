@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { page } from '$app/state';
 	import { onDestroy } from 'svelte';
 	import { Bug, Check, Copy, EyeSlash, Trash } from 'phosphor-svelte';
-	import { debugMode } from '$lib/services/debugMode.svelte';
-	import { errorLogger } from '$lib/services/errorLogger';
-	import { buildLogReport } from '$lib/services/errorReport';
+	import { debugMode } from '#lib/services/debugMode.svelte.ts';
+	import { errorLogger } from '#lib/services/errorLogger.ts';
+	import { buildLogReport } from '#lib/services/errorReport.ts';
 	import ErrorLogModal from './ErrorLogModal.svelte';
 
 	let copied = $state(false);

@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { getContext } from 'svelte';
-	import type { ThemeController } from '$lib/controllers/ThemeController.svelte';
-	import type { UIController } from '$lib/controllers/UIController.svelte';
-	import type { SeatingController } from '$lib/controllers/SeatingController.svelte';
-	import * as m from '$lib/paraglide/messages';
-	import { setLocale, getLocale, locales } from '$lib/paraglide/runtime';
+	import type { ThemeController } from '#lib/controllers/ThemeController.svelte.ts';
+	import type { UIController } from '#lib/controllers/UIController.svelte.ts';
+	import type { SeatingController } from '#lib/controllers/SeatingController.svelte.ts';
+	import * as m from '#lib/paraglide/messages.js';
+	import { setLocale, getLocale, locales } from '#lib/paraglide/runtime.js';
 	import { RocketLaunch, ArrowSquareOut, Sun, Moon, Compass, Gear } from 'phosphor-svelte';
 
 	const theme = getContext<ThemeController>('theme');

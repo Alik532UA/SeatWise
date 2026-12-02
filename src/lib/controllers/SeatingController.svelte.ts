@@ -1,7 +1,7 @@
 import { generatePerfectPlane, generateUntilFullyConnected } from '../algorithms/seating';
 import type { SeatingPlan } from '../types/seating';
 import * as m from '../paraglide/messages';
-import { storage } from '$lib/services/storage';
+import { storage } from '#lib/services/storage.ts';
 
 /**
  * Варіанти маркування столів або гостей/місць.

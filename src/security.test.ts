@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { STORAGE_PREFIX, scopedKey } from '$lib/services/storagePrefix';
+import { STORAGE_PREFIX, scopedKey } from '#lib/services/storagePrefix.ts';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';

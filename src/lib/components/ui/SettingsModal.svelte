@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { getContext } from 'svelte';
-	import type { UIController } from '$lib/controllers/UIController.svelte';
+	import type { UIController } from '#lib/controllers/UIController.svelte.ts';
 	import {
 		SeatingController,
 		TABLE_PALETTE,
 		type TableColorMode
-	} from '$lib/controllers/SeatingController.svelte';
-	import * as m from '$lib/paraglide/messages';
+	} from '#lib/controllers/SeatingController.svelte.ts';
+	import * as m from '#lib/paraglide/messages.js';
 	import { X, Gear, Palette, TextAa } from 'phosphor-svelte';
 
 	const ui = getContext<UIController>('ui');

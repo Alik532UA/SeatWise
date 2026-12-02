@@ -3,7 +3,7 @@ import { redact } from './redact';
 import { errorLogger } from './errorLogger';
 import { buildLogReport } from './errorReport';
 import { createKeySequence } from './keySequence';
-import { APP_VERSION } from '$lib/config/version';
+import { APP_VERSION } from '#lib/config/version.ts';
 
 describe('redact (SECURITY-v10 § 10)', () => {
 	it('masks email addresses in text', () => {

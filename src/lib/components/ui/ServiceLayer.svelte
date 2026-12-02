@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
-	import { createKeySequence } from '$lib/services/keySequence';
-	import { debugMode } from '$lib/services/debugMode.svelte';
+	import { createKeySequence } from '#lib/services/keySequence.ts';
+	import { debugMode } from '#lib/services/debugMode.svelte.ts';
 	import ServiceBadge from './ServiceBadge.svelte';
 
 	const versionSequence = createKeySequence({

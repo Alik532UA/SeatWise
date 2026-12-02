@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { getContext } from 'svelte';
-	import type { SeatingController } from '$lib/controllers/SeatingController.svelte';
-	import * as m from '$lib/paraglide/messages';
-	import NumberStepper from '$lib/components/ui/NumberStepper.svelte';
+	import type { SeatingController } from '#lib/controllers/SeatingController.svelte.ts';
+	import * as m from '#lib/paraglide/messages.js';
+	import NumberStepper from '#lib/components/ui/NumberStepper.svelte';
 	import {
 		Users,
 		Armchair,

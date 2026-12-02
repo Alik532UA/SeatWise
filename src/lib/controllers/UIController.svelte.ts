@@ -1,4 +1,4 @@
-import { storage } from '$lib/services/storage';
+import { storage } from '#lib/services/storage.ts';
 
 /**
  * Визначає варіанти UI інтерфейсу додатку.

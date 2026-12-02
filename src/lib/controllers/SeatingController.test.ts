@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { SeatingController, indexToLetter } from './SeatingController.svelte';
-import { storage } from '$lib/services/storage';
+import { storage } from '#lib/services/storage.ts';
 
 describe('SeatingController (Runes State & Seating Logic)', () => {
 	it('initializes with default values including letter tables and number guests', () => {

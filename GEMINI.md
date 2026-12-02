@@ -10,6 +10,6 @@ SeatWise — інтелектуальна система оптимізації 
 ## Ключові інваріанти:
 
 1. Виключно Svelte 5 Runes (`$state`, `$derived`, `$props`).
-2. Доступ до браузерного сховища лише через `$lib/services/storage.ts`.
-3. Чистий математичний шар у `$lib/algorithms/seating.ts`.
+2. Доступ до браузерного сховища лише через `#lib/services/storage.ts`.
+3. Чистий математичний шар у `#lib/algorithms/seating.ts`.
 4. Перевірка коду через `npm run check && npm test && npm run lint`.
