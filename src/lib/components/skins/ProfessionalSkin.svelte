@@ -79,8 +79,7 @@
 				id="namesInput"
 				bind:value={seating.namesInput}
 				placeholder={m.participants_placeholder()}
-				rows="3"
-			></textarea>
+				rows="3"></textarea>
 		</div>
 	</details>
 

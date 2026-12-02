@@ -178,8 +178,7 @@
 					bind:value={seating.namesInput}
 					placeholder={m.participants_placeholder()}
 					rows="4"
-					class="visual-textarea"
-				></textarea>
+					class="visual-textarea"></textarea>
 			</div>
 		</details>
 	</div>
@@ -263,9 +262,9 @@
 									>
 										<div class="visual-table" class:table-active={isTableActive}>
 											<div class="table-surface" style="border-color: {tableColor};">
-												<span class="table-number" style="color: {tableColor};"
-													>#{seating.getTableLabel(tIndex)}</span
-												>
+												<span class="table-number" style="color: {tableColor};">
+													#{seating.getTableLabel(tIndex)}
+												</span>
 												<span class="table-text">{m.table()}</span>
 											</div>
 

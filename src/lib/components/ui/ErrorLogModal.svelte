@@ -219,9 +219,9 @@
 												<WarningCircle size={11} weight="bold" /> ERROR
 											</span>
 											{#if item.severity}
-												<span class="severity-pill severity-pill--{item.severity}"
-													>{item.severity}</span
-												>
+												<span class="severity-pill severity-pill--{item.severity}">
+													{item.severity}
+												</span>
 											{/if}
 										{:else if item.level === 'warn'}
 											<span class="level-pill level-pill--warn">

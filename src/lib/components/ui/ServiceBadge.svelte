@@ -82,8 +82,7 @@
 		readonly
 		value={fallbackReport}
 		aria-label="Debug report fallback"
-		data-testid="service-badge-report-textarea"
-	></textarea>
+		data-testid="service-badge-report-textarea"></textarea>
 {/if}
 
 {#if isVisible}

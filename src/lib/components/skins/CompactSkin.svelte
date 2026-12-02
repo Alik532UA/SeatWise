@@ -87,8 +87,7 @@
 				bind:value={seating.namesInput}
 				placeholder={m.participants_placeholder()}
 				rows="3"
-				class="compact-textarea"
-			></textarea>
+				class="compact-textarea"></textarea>
 		</div>
 	</details>
 
