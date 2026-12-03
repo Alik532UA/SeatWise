@@ -28,7 +28,7 @@
 		"test:e2e": "playwright test"
 	},
 	"devDependencies": {
-		"@inlang/paraglide-js": "^2.15.2",
+		"@inlang/paraglide-js": "^3.2.2",
 		"@playwright/test": "^1.65.2",
 		"@sveltejs/adapter-static": "^4.0.1",
 		"@sveltejs/kit": "^3.4.1",
