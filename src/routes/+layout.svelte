@@ -8,6 +8,7 @@
 	import SettingsModal from '#lib/components/ui/SettingsModal.svelte';
 	import ParticipantScheduleModal from '#lib/components/ui/ParticipantScheduleModal.svelte';
 	import ServiceLayer from '#lib/components/ui/ServiceLayer.svelte';
+	import { STORAGE_PREFIX } from '#lib/services/storagePrefix.ts';
 	import '../app.css';
 
 	let { children } = $props();
@@ -47,6 +48,10 @@
 		seating.saveState();
 	});
 </script>
+
+<svelte:head>
+	<meta name="storage-prefix" content={STORAGE_PREFIX} />
+</svelte:head>
 
 <div class="app-layout" data-theme={theme.theme}>
 	<Header />

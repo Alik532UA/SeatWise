@@ -14,7 +14,13 @@
 	<body data-sveltekit-preload-data="hover">
 		<script>
 			(function () {
-				const PREFIX = 'seatwise_';
+				const prefixMeta = document.querySelector('meta[name="storage-prefix"]');
+				const isLocal =
+					window.location.hostname === 'localhost' ||
+					window.location.hostname === '127.0.0.1' ||
+					window.location.hostname === '[::1]';
+				const PREFIX =
+					prefixMeta?.getAttribute('content') ?? (isLocal ? 'seatwise-dev_' : 'seatwise_');
 				const saved = localStorage.getItem(PREFIX + 'theme');
 				const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 				const theme = saved || (prefersDark ? 'dark' : 'light');

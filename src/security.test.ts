@@ -16,6 +16,15 @@ describe('Security & Storage Isolation (SECURITY-v10 & STORAGE-NAMESPACE-v10)', 
 		expect(scopedKey('skin')).toBe(`${STORAGE_PREFIX}skin`);
 	});
 
+	it('first-frame theme lookup uses the environment storage prefix', () => {
+		const appHtml = readFileSync(new URL('./app.html', import.meta.url), 'utf8');
+		const layout = readFileSync(new URL('./routes/+layout.svelte', import.meta.url), 'utf8');
+
+		expect(appHtml).toContain('meta[name="storage-prefix"]');
+		expect(appHtml).not.toContain("const PREFIX = 'seatwise_'");
+		expect(layout).toContain('<meta name="storage-prefix" content={STORAGE_PREFIX} />');
+	});
+
 	it('no unescaped {@html} tags in svelte components except permitted icons', () => {
 		function scanDir(dir: string, fileList: string[] = []): string[] {
 			const files = readdirSync(dir);
