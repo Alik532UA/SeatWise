@@ -118,12 +118,30 @@ describe('SeatingController (Runes State & Seating Logic)', () => {
 
 	it('persists state and restores it on new instance (survives locale change/page reload)', () => {
 		const mockStore: Record<string, string> = {};
-		vi.spyOn(storage, 'get').mockImplementation((key: string) => mockStore[key] ?? null);
-		vi.spyOn(storage, 'set').mockImplementation((key: string, val: string) => {
+		vi.spyOn(storage, 'get').mockImplementation((key) => mockStore[key] ?? null);
+		vi.spyOn(storage, 'set').mockImplementation((key, val) => {
 			mockStore[key] = val;
+			return true;
 		});
-		vi.spyOn(storage, 'remove').mockImplementation((key: string) => {
+		vi.spyOn(storage, 'remove').mockImplementation((key) => {
 			delete mockStore[key];
+			return true;
+		});
+		vi.spyOn(storage, 'getJSON').mockImplementation((key, isValid) => {
+			const raw = mockStore[key];
+			if (raw === undefined) return null;
+			try {
+				const value: unknown = JSON.parse(raw);
+				return isValid(value) ? value : null;
+			} catch {
+				return null;
+			}
+		});
+		vi.spyOn(storage, 'setJSON').mockImplementation((key, value) => {
+			const raw = JSON.stringify(value);
+			if (raw === undefined) return false;
+			mockStore[key] = raw;
+			return true;
 		});
 
 		const controller = new SeatingController();

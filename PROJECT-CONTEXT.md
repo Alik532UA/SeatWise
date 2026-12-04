@@ -39,17 +39,26 @@
 
 Сайт використовує суворо ізольований префікс для всіх записів у `localStorage` та `sessionStorage`. Прямий доступ повз фасад `#lib/services/storage.ts` заборонено (перевіряється тестом `src/security.test.ts`).
 
-- **Префікс сховища**: `seatwise_`
+- **Префікси сховища**: `seatwise_` (production), `seatwise-dev_` (dev), `seatwise-<env>_` (інші середовища)
 - **Фасад доступу**: `src/lib/services/storage.ts`
 
 ### Реєстр ключів сховища:
 
-| Ключ                   | Призначення                                                | Область          |
-| :--------------------- | :--------------------------------------------------------- | :--------------- |
-| `seatwise_theme`       | Збереження активної теми (`light` \| `dark`)               | `localStorage`   |
-| `seatwise_skin`        | Активний UI-скін (`professional` \| `compact` \| `visual`) | `localStorage`   |
-| `seatwise_last_config` | Останні введені параметри івенту (учасники, столи, раунди) | `localStorage`   |
-| `seatwise_history`     | Збережена історія розсадки для поточного заходу            | `sessionStorage` |
+| Логічний ключ          | Фізичне ім'я в production       | Призначення                                                | Область          |
+| :--------------------- | :------------------------------ | :--------------------------------------------------------- | :--------------- |
+| `theme`                | `seatwise_theme`                | Збереження активної теми (`light` \| `dark`)               | `localStorage`   |
+| `skin`                 | `seatwise_skin`                 | Активний UI-скін (`professional` \| `compact` \| `visual`) | `localStorage`   |
+| `onboarding_completed` | `seatwise_onboarding_completed` | Прапорець завершення ознайомлення                          | `localStorage`   |
+| `table_color_mode`     | `seatwise_table_color_mode`     | Режим кольорів столів                                      | `localStorage`   |
+| `table_naming`         | `seatwise_table_naming`         | Спосіб позначення столів                                   | `localStorage`   |
+| `participant_naming`   | `seatwise_participant_naming`   | Спосіб позначення учасників                                | `localStorage`   |
+| `total_people`         | `seatwise_total_people`         | Кількість учасників                                        | `localStorage`   |
+| `table_count`          | `seatwise_table_count`          | Кількість столів                                           | `localStorage`   |
+| `table_capacity`       | `seatwise_table_capacity`       | Місткість столу                                            | `localStorage`   |
+| `names_input`          | `seatwise_names_input`          | Введені імена учасників                                    | `localStorage`   |
+| `rounds`               | `seatwise_rounds`               | Згенеровані раунди розсадки                                | `localStorage`   |
+| `debug_mode`           | `seatwise_debug_mode`           | Перевизначення режиму налагодження                         | `localStorage`   |
+| `logs_history`         | `seatwise_logs_history`         | Діагностичні записи поточної сесії                         | `sessionStorage` |
 
 ---
 

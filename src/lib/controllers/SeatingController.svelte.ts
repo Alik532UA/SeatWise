@@ -3,6 +3,21 @@ import type { SeatingPlan } from '../types/seating';
 import * as m from '../paraglide/messages';
 import { storage } from '#lib/services/storage.ts';
 
+function isSeatingPlan(value: unknown): value is SeatingPlan {
+	return (
+		Array.isArray(value) &&
+		value.every(
+			(round) =>
+				Array.isArray(round) &&
+				round.every(
+					(table) =>
+						Array.isArray(table) &&
+						table.every((participant) => Number.isInteger(participant) && participant > 0)
+				)
+		)
+	);
+}
+
 /**
  * Варіанти маркування столів або гостей/місць.
  */
@@ -136,17 +151,8 @@ export class SeatingController {
 			this.namesInput = savedNames;
 		}
 
-		const savedRounds = storage.get('rounds');
-		if (savedRounds) {
-			try {
-				const parsed = JSON.parse(savedRounds);
-				if (Array.isArray(parsed)) {
-					this.rounds = parsed;
-				}
-			} catch (e) {
-				console.error('Failed to parse saved rounds:', e);
-			}
-		}
+		const savedRounds = storage.getJSON('rounds', isSeatingPlan);
+		if (savedRounds) this.rounds = savedRounds;
 	}
 
 	/**
@@ -157,7 +163,7 @@ export class SeatingController {
 		storage.set('table_count', String(this.tableCount));
 		storage.set('table_capacity', String(this.tableCapacity));
 		storage.set('names_input', this.namesInput);
-		storage.set('rounds', JSON.stringify(this.rounds));
+		storage.setJSON('rounds', this.rounds);
 	}
 
 	setTableNaming(mode: NamingMode) {

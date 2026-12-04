@@ -6,13 +6,14 @@ import { fileURLToPath } from 'node:url';
 
 describe('Security & Storage Isolation (SECURITY-v10 & STORAGE-NAMESPACE-v10)', () => {
 	it('storage prefix is unique and ends with an underscore', () => {
-		expect(STORAGE_PREFIX).toBe('seatwise_');
+		const env = import.meta.env.VITE_ENV ?? (import.meta.env.DEV ? 'dev' : 'prod');
+		expect(STORAGE_PREFIX).toBe(env === 'prod' ? 'seatwise_' : `seatwise-${env}_`);
 		expect(STORAGE_PREFIX.endsWith('_')).toBe(true);
 	});
 
 	it('scopedKey properly applies prefix', () => {
-		expect(scopedKey('theme')).toBe('seatwise_theme');
-		expect(scopedKey('skin')).toBe('seatwise_skin');
+		expect(scopedKey('theme')).toBe(`${STORAGE_PREFIX}theme`);
+		expect(scopedKey('skin')).toBe(`${STORAGE_PREFIX}skin`);
 	});
 
 	it('no unescaped {@html} tags in svelte components except permitted icons', () => {
