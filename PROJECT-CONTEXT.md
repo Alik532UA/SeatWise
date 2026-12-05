@@ -37,7 +37,7 @@
 
 ## 3. Реєстр префіксів сховища (STORAGE-NAMESPACE-v10 § 1)
 
-Сайт використовує суворо ізольований префікс для всіх записів у `localStorage` та `sessionStorage`. Прямий доступ повз фасад `#lib/services/storage.ts` заборонено (перевіряється тестом `src/security.test.ts`).
+Сайт використовує суворо ізольований префікс для всіх записів у `localStorage` та `sessionStorage`. Прямий доступ повз фасад `#lib/services/storage.ts` заборонено, крім інлайн-скрипта першого кадру: він читає префіксований ключ і схему лише з `theme-first-frame` мета-тега (перевіряється тестом `src/security.test.ts`).
 
 - **Префікси сховища**: `seatwise_` (production), `seatwise-dev_` (dev), `seatwise-<env>_` (інші середовища)
 - **Фасад доступу**: `src/lib/services/storage.ts`

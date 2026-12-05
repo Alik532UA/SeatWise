@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount, setContext } from 'svelte';
-	import { ThemeController } from '#lib/controllers/ThemeController.svelte.ts';
+	import { ThemeController, themeFirstFrame } from '#lib/controllers/ThemeController.svelte.ts';
 	import { UIController } from '#lib/controllers/UIController.svelte.ts';
 	import { SeatingController } from '#lib/controllers/SeatingController.svelte.ts';
 	import { errorLogger } from '#lib/services/errorLogger.ts';
@@ -14,6 +14,7 @@
 	let { children } = $props();
 
 	const theme = new ThemeController();
+	const firstFrame = themeFirstFrame(STORAGE_PREFIX);
 	const ui = new UIController();
 	const seating = new SeatingController();
 
@@ -50,7 +51,7 @@
 </script>
 
 <svelte:head>
-	<meta name="storage-prefix" content={STORAGE_PREFIX} />
+	<meta name="theme-first-frame" content={JSON.stringify(firstFrame)} />
 </svelte:head>
 
 <div class="app-layout" data-theme={theme.theme}>

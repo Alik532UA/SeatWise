@@ -1,18 +1,29 @@
 import { browser } from '$app/env';
 import { storage } from '#lib/services/storage.ts';
 
+export type Theme = 'light' | 'dark';
+
+export const COLOR_SCHEME: Readonly<Record<Theme, 'only light' | 'dark'>> = {
+	light: 'only light',
+	dark: 'dark'
+};
+
+export function themeFirstFrame(storagePrefix: string) {
+	return { key: `${storagePrefix}theme`, scheme: COLOR_SCHEME };
+}
+
 /**
  * Керує колірною темою додатку (light/dark).
  * Дотримується архітектурних стандартів UI-UX-v10 та STORAGE-NAMESPACE-v10.
  */
 export class ThemeController {
-	theme = $state<'light' | 'dark'>('light');
+	theme = $state<Theme>('light');
 
 	constructor() {
 		if (browser) {
-			const saved = storage.get('theme') as 'light' | 'dark' | null;
+			const saved = storage.get('theme');
 			const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-			this.theme = saved || (prefersDark ? 'dark' : 'light');
+			this.theme = saved === 'dark' || saved === 'light' ? saved : prefersDark ? 'dark' : 'light';
 		}
 	}
 
@@ -32,7 +43,7 @@ export class ThemeController {
 
 		const meta = document.querySelector('meta[name="color-scheme"]');
 		if (meta) {
-			meta.setAttribute('content', this.theme === 'dark' ? 'dark' : 'light dark');
+			meta.setAttribute('content', COLOR_SCHEME[this.theme]);
 		}
 	}
 }

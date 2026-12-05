@@ -1,7 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { STORAGE_PREFIX, scopedKey } from '#lib/services/storagePrefix.ts';
+import { themeFirstFrame } from '#lib/controllers/ThemeController.svelte.ts';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { runInNewContext } from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 describe('Security & Storage Isolation (SECURITY-v10 & STORAGE-NAMESPACE-v10)', () => {
@@ -16,13 +18,73 @@ describe('Security & Storage Isolation (SECURITY-v10 & STORAGE-NAMESPACE-v10)', 
 		expect(scopedKey('skin')).toBe(`${STORAGE_PREFIX}skin`);
 	});
 
-	it('first-frame theme lookup uses the environment storage prefix', () => {
+	it('first-frame theme lookup uses the metadata key and environment scheme map', () => {
 		const appHtml = readFileSync(new URL('./app.html', import.meta.url), 'utf8');
 		const layout = readFileSync(new URL('./routes/+layout.svelte', import.meta.url), 'utf8');
+		const firstFrame = themeFirstFrame(STORAGE_PREFIX);
 
-		expect(appHtml).toContain('meta[name="storage-prefix"]');
-		expect(appHtml).not.toContain("const PREFIX = 'seatwise_'");
-		expect(layout).toContain('<meta name="storage-prefix" content={STORAGE_PREFIX} />');
+		expect(firstFrame).toEqual({
+			key: `${STORAGE_PREFIX}theme`,
+			scheme: { light: 'only light', dark: 'dark' }
+		});
+		expect(appHtml).toContain('meta[name="theme-first-frame"]');
+		expect(appHtml).toContain('localStorage.getItem(data.key)');
+		expect(appHtml).toContain('Object.prototype.hasOwnProperty.call(data.scheme, saved)');
+		expect(layout).toContain('themeFirstFrame(STORAGE_PREFIX)');
+		expect(layout).toContain(
+			'<meta name="theme-first-frame" content={JSON.stringify(firstFrame)} />'
+		);
+	});
+
+	it('first-frame theme script applies only explicit valid choices and tolerates blocked storage', () => {
+		const appHtml = readFileSync(new URL('./app.html', import.meta.url), 'utf8');
+		const script = appHtml.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+		expect(script).toBeDefined();
+
+		function run(metaContent: string | null, storedValue: string | null, blocked = false) {
+			const attributes = new Map<string, string>();
+			const colorScheme = {
+				setAttribute: (_name: string, value: string) => attributes.set('color-scheme', value)
+			};
+			const dataMeta = metaContent === null ? null : { getAttribute: () => metaContent };
+			const document = {
+				querySelector: (selector: string) =>
+					selector === 'meta[name="theme-first-frame"]'
+						? dataMeta
+						: selector === 'meta[name="color-scheme"]'
+							? colorScheme
+							: null,
+				documentElement: {
+					setAttribute: (name: string, value: string) => attributes.set(name, value)
+				}
+			};
+			const reads: string[] = [];
+			const localStorage = {
+				getItem: (key: string) => {
+					reads.push(key);
+					if (blocked) throw new DOMException('blocked', 'SecurityError');
+					return storedValue;
+				}
+			};
+
+			expect(() => runInNewContext(script!, { document, localStorage })).not.toThrow();
+			return { attributes, reads };
+		}
+
+		const metadata = JSON.stringify(themeFirstFrame(STORAGE_PREFIX));
+		const dark = run(metadata, 'dark');
+		expect(dark.reads).toEqual([`${STORAGE_PREFIX}theme`]);
+		expect(dark.attributes.get('data-theme')).toBe('dark');
+		expect(dark.attributes.get('color-scheme')).toBe('dark');
+
+		const invalid = run(metadata, 'constructor');
+		expect(invalid.attributes.has('data-theme')).toBe(false);
+
+		const blocked = run(metadata, null, true);
+		expect(blocked.attributes.has('data-theme')).toBe(false);
+
+		const noMetadata = run(null, 'dark');
+		expect(noMetadata.reads).toHaveLength(0);
 	});
 
 	it('no unescaped {@html} tags in svelte components except permitted icons', () => {
