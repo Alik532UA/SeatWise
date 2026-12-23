@@ -277,7 +277,7 @@
 		border: 1px solid var(--border-color);
 		border-radius: 6px;
 		font-family: inherit;
-		font-size: 0.85rem;
+		font-size: 1rem;
 		resize: vertical;
 		outline: none;
 	}

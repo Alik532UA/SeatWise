@@ -511,7 +511,7 @@
 		padding: 0.85rem 1rem;
 		border: 1px solid var(--border-color);
 		border-radius: 14px;
-		font-size: 0.95rem;
+		font-size: 1rem;
 		line-height: 1.5;
 		font-family: inherit;
 		background-color: var(--bg-primary);
@@ -705,7 +705,7 @@
 		border: none;
 		background: transparent;
 		color: var(--text-primary);
-		font-size: 0.85rem;
+		font-size: 1rem;
 		font-family: inherit;
 		width: 100%;
 		outline: none;
