@@ -2,6 +2,7 @@
 	import { getContext } from 'svelte';
 	import type { SeatingController } from '#lib/controllers/SeatingController.svelte.ts';
 	import * as m from '#lib/paraglide/messages.js';
+	import CoverageNote from '#lib/components/ui/CoverageNote.svelte';
 	import NumberStepper from '#lib/components/ui/NumberStepper.svelte';
 	import {
 		Users,
@@ -187,11 +188,13 @@
 		<div class="alert error">{seating.errorMessage}</div>
 	{/if}
 
+	<CoverageNote {seating} />
+
 	{#if seating.rounds.length > 0}
 		<div class="visual-header">
 			<div class="summary-badge">
 				<span class="count">{seating.rounds.length}</span>
-				<span class="desc">{m.rounds_needed()}</span>
+				<span class="desc">{seating.isComplete ? m.rounds_needed() : m.rounds_planned()}</span>
 			</div>
 
 			<div class="search-box" role="search">

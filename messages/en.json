@@ -14,6 +14,8 @@
 	"reset": "Reset",
 	"perfect_goal": "Goal achieved: every participant will sit at the same table with each of the {count} other guests. Repeat meetings are minimized.",
 	"rounds_needed": "Rounds needed for full networking",
+	"rounds_planned": "Rounds planned",
+	"coverage_partial": "Not everyone will meet: {rounds} rounds cover {percent}% of the pairs. For a full mix, use fewer tables with more seats at each.",
 	"error_max_capacity": "Error: Tables cannot accommodate this many people. Max: {max}.",
 	"copy_button": "Copy Result",
 	"copied": "Copied!",

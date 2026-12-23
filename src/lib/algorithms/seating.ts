@@ -1,4 +1,4 @@
-import type { SeatingPlan } from '../types/seating';
+import type { SeatingConfig, SeatingPlan } from '../types/seating';
 
 /**
  * Множення у полі Галуа або за модулем простого числа.
@@ -78,6 +78,7 @@ export function generatePerfect64(): SeatingPlan {
  */
 export function generateUntilFullyConnected(N: number, T: number, C: number): SeatingPlan {
 	let bestRounds: SeatingPlan = [];
+	let bestCovered = -1;
 	const totalPairsNeeded = (N * (N - 1)) / 2;
 	const MAX_ROUNDS_SAFETY = 40;
 
@@ -233,8 +234,13 @@ export function generateUntilFullyConnected(N: number, T: number, C: number): Se
 			}
 		}
 
-		if (bestRounds.length === 0 || currentRounds.length < bestRounds.length) {
+		// Спершу повнота, тоді стислість: коротший план, де хтось не зустрівся, не кращий.
+		if (
+			coveredPairs > bestCovered ||
+			(coveredPairs === bestCovered && currentRounds.length < bestRounds.length)
+		) {
 			bestRounds = currentRounds;
+			bestCovered = coveredPairs;
 		}
 
 		// Якщо досягнуто 100% покриття графа, подальші спроби не потрібні
@@ -244,4 +250,53 @@ export function generateUntilFullyConnected(N: number, T: number, C: number): Se
 	}
 
 	return bestRounds;
+}
+
+/**
+ * Обирає спосіб: точна схема, де вона підходить за розміром, інакше — пошук.
+ */
+export function planSeating({
+	totalPeople,
+	tableCount,
+	tableCapacity
+}: SeatingConfig): SeatingPlan {
+	const fits = (p: number, from: number) =>
+		tableCapacity >= p && tableCount >= p && totalPeople > from && totalPeople <= p * p;
+	const order = fits(8, 49) ? 8 : fits(7, 25) ? 7 : fits(5, 16) ? 5 : 0;
+
+	if (order === 0) return generateUntilFullyConnected(totalPeople, tableCount, tableCapacity);
+
+	return generatePerfectPlane(order).map((round) =>
+		round
+			.map((table) => table.filter((person) => person <= totalPeople))
+			.filter((table) => table.length > 0)
+	);
+}
+
+export interface Coverage {
+	people: number;
+	coveredPairs: number;
+	totalPairs: number;
+}
+
+/**
+ * Скільки пар справді зустрінеться. Рахується із самого плану, тож правда й для
+ * відновленого зі сховища, і тоді, коли поля вводу вже змінили.
+ */
+export function measureCoverage(plan: SeatingPlan): Coverage {
+	const met = new Set<string>();
+	let people = 0;
+	for (const round of plan) {
+		for (const table of round) {
+			for (const a of table) {
+				if (a > people) people = a;
+				for (const b of table) if (a < b) met.add(`${a}-${b}`);
+			}
+		}
+	}
+	return {
+		people,
+		coveredPairs: met.size,
+		totalPairs: people > 1 ? (people * (people - 1)) / 2 : 0
+	};
 }

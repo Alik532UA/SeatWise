@@ -1,4 +1,5 @@
-import { generatePerfectPlane, generateUntilFullyConnected } from '../algorithms/seating';
+import { measureCoverage } from '../algorithms/seating';
+import { runSeating, type SeatingRun } from '../services/seatingRunner';
 import type { SeatingPlan } from '../types/seating';
 import * as m from '../paraglide/messages';
 import { storage } from '#lib/services/storage.ts';
@@ -88,6 +89,7 @@ export class SeatingController {
 	errorMessage = $state('');
 	isCalculating = $state(false);
 	isCopied = $state(false);
+	private run: SeatingRun | null = null;
 
 	/**
 	 * Крос-раундове підсвічування та вибір учасника.
@@ -320,10 +322,8 @@ export class SeatingController {
 	 * Список імен учасників, отриманий з поля вводу або згенерований за замовчуванням.
 	 */
 	participantNames = $derived.by(() => {
-		const names = this.namesInput
-			.split('\n')
-			.map((n) => n.trim())
-			.filter((n) => n.length > 0);
+		// Порожній рядок лишає місце без імені, а не зсуває всіх наступних.
+		const names = this.namesInput.split('\n').map((n) => n.trim());
 
 		const list: string[] = [];
 		for (let i = 1; i <= this.totalPeople; i++) {
@@ -385,6 +385,9 @@ export class SeatingController {
 
 		let text = `${m.app_title()}\n`;
 		text += `${m.total_people()}: ${this.totalPeople}, ${m.table_count()}: ${this.tableCount}, ${m.table_capacity()}: ${this.tableCapacity}\n`;
+		if (!this.isComplete) {
+			text += `${m.coverage_partial({ rounds: this.rounds.length, percent: this.coveragePercent })}\n`;
+		}
 		text += `-----------------------------------\n\n`;
 
 		this.rounds.forEach((round, roundIdx) => {
@@ -420,6 +423,18 @@ export class SeatingController {
 	}
 
 	/**
+	 * Чи справді зустрінуться всі: пошук зупиняється на межі раундів, і план буває неповним.
+	 */
+	coverage = $derived(measureCoverage(this.rounds));
+	isComplete = $derived(this.coverage.coveredPairs >= this.coverage.totalPairs);
+	/** Униз, а не до найближчого: 99,6 % — це ще не «всі». */
+	coveragePercent = $derived(
+		this.isComplete
+			? 100
+			: Math.floor((100 * this.coverage.coveredPairs) / this.coverage.totalPairs)
+	);
+
+	/**
 	 * Динамічно розраховує максимальну кількість унікальних зустрічей серед усіх учасників.
 	 */
 	maxPeopleMet = $derived.by(() => {
@@ -446,7 +461,9 @@ export class SeatingController {
 	/**
 	 * Виконує розрахунок розсадки.
 	 */
-	calculate() {
+	async calculate() {
+		this.run?.cancel();
+		this.isCalculating = false;
 		this.errorMessage = '';
 		this.rounds = [];
 
@@ -456,56 +473,25 @@ export class SeatingController {
 		}
 
 		this.isCalculating = true;
+		const run = runSeating({
+			totalPeople: this.totalPeople,
+			tableCount: this.tableCount,
+			tableCapacity: this.tableCapacity
+		});
+		this.run = run;
 
-		setTimeout(() => {
-			let bestTemplateP = 0;
-
-			if (
-				this.tableCapacity >= 8 &&
-				this.tableCount >= 8 &&
-				this.totalPeople > 49 &&
-				this.totalPeople <= 64
-			) {
-				bestTemplateP = 8;
-			} else if (
-				this.tableCapacity >= 7 &&
-				this.tableCount >= 7 &&
-				this.totalPeople > 25 &&
-				this.totalPeople <= 49
-			) {
-				bestTemplateP = 7;
-			} else if (
-				this.tableCapacity >= 5 &&
-				this.tableCount >= 5 &&
-				this.totalPeople > 16 &&
-				this.totalPeople <= 25
-			) {
-				bestTemplateP = 5;
-			}
-
-			if (bestTemplateP > 0) {
-				const perfectRounds = generatePerfectPlane(bestTemplateP);
-				this.rounds = perfectRounds.map((round) =>
-					round
-						.map((table) => table.filter((person) => person <= this.totalPeople))
-						.filter((table) => table.length > 0)
-				);
-			} else {
-				this.rounds = generateUntilFullyConnected(
-					this.totalPeople,
-					this.tableCount,
-					this.tableCapacity
-				);
-			}
-			this.isCalculating = false;
-			this.saveState();
-		}, 50);
+		const plan = await run.plan;
+		if (plan === null) return;
+		this.rounds = plan;
+		this.isCalculating = false;
+		this.saveState();
 	}
 
 	/**
 	 * Скидає стан до початкових значень.
 	 */
 	reset() {
+		this.run?.cancel();
 		this.totalPeople = 36;
 		this.tableCount = 6;
 		this.tableCapacity = 6;

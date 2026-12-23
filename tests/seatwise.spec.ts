@@ -603,4 +603,26 @@ test.describe('SeatWise E2E Tests (ACCESSIBILITY-v10 & UI-UX-v10)', () => {
 		await page.mouse.click(20, 300);
 		await expect(floatingBar).not.toBeVisible();
 	});
+
+	test('an incomplete plan says so, and the worker that made it was allowed to run', async ({
+		page
+	}) => {
+		const problems: string[] = [];
+		page.on('console', (message) => {
+			if (message.type() === 'error') problems.push(message.text());
+		});
+		const workerStarted = page.waitForEvent('worker');
+		await page.goto(`${BASE}/`);
+		const closeWizardBtn = page.locator('.wizard-header .close-btn');
+		if (await closeWizardBtn.isVisible()) await closeWizardBtn.click();
+
+		await page.locator('#totalPeople').fill('60');
+		await page.locator('#tableCount').fill('30');
+		await page.locator('#tableCapacity').fill('2');
+		await page.locator('.actions .btn-primary').click();
+
+		await workerStarted;
+		await expect(page.getByTestId('coverage-note')).toContainText('%');
+		expect(problems.filter((text) => /worker|content security/i.test(text))).toEqual([]);
+	});
 });

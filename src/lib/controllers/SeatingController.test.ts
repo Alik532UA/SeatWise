@@ -253,4 +253,34 @@ describe('SeatingController (Runes State & Seating Logic)', () => {
 		controller.toggleSelectedParticipant(1);
 		expect(controller.selectedParticipantId).toBeNull();
 	});
+
+	it('порожній рядок у списку імен не зсуває наступних', () => {
+		const controller = new SeatingController();
+		controller.totalPeople = 3;
+		controller.namesInput = 'Олег\n\nАнна';
+		expect(controller.participantNames).toEqual(['Олег', '2', 'Анна']);
+	});
+
+	it('неповний план каже, скільки пар зустрінеться, і в тексті для копіювання теж', async () => {
+		const controller = new SeatingController();
+		controller.totalPeople = 60;
+		controller.tableCount = 30;
+		controller.tableCapacity = 2;
+		await controller.calculate();
+
+		expect(controller.isCalculating).toBe(false);
+		expect(controller.isComplete).toBe(false);
+		expect(controller.coveragePercent).toBeGreaterThan(50);
+		expect(controller.coveragePercent).toBeLessThan(100);
+		expect(controller.formatAsText()).toContain(`${controller.coveragePercent}%`);
+	});
+
+	it('скидання посеред розрахунку не дає старій відповіді повернутися', async () => {
+		const controller = new SeatingController();
+		const pending = controller.calculate();
+		controller.reset();
+		await pending;
+		expect(controller.rounds).toEqual([]);
+		expect(controller.isCalculating).toBe(false);
+	});
 });

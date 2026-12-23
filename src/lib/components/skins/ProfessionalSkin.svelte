@@ -2,6 +2,7 @@
 	import { getContext } from 'svelte';
 	import type { SeatingController } from '#lib/controllers/SeatingController.svelte.ts';
 	import * as m from '#lib/paraglide/messages.js';
+	import CoverageNote from '#lib/components/ui/CoverageNote.svelte';
 	import { Sparkle, ArrowsCounterClockwise, Copy, Check, Target, Users } from 'phosphor-svelte';
 	import NumberStepper from '#lib/components/ui/NumberStepper.svelte';
 
@@ -87,14 +88,21 @@
 		<div class="alert error">{seating.errorMessage}</div>
 	{/if}
 
+	<CoverageNote {seating} />
+
 	{#if seating.rounds.length > 0}
 		<div class="results-header">
 			<div class="results-summary">
-				<h2>{m.rounds_needed()}: <span class="highlight">{seating.rounds.length}</span></h2>
-				<div class="goal-message">
-					<Target size={18} weight="duotone" class="goal-icon" />
-					<p>{m.perfect_goal({ count: seating.totalPeople - 1 })}</p>
-				</div>
+				<h2>
+					{seating.isComplete ? m.rounds_needed() : m.rounds_planned()}:
+					<span class="highlight">{seating.rounds.length}</span>
+				</h2>
+				{#if seating.isComplete}
+					<div class="goal-message">
+						<Target size={18} weight="duotone" class="goal-icon" />
+						<p>{m.perfect_goal({ count: seating.coverage.people - 1 })}</p>
+					</div>
+				{/if}
 			</div>
 			<button
 				class="btn-copy"
