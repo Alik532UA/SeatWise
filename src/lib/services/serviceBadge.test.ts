@@ -1,8 +1,9 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { redact } from './redact';
 import { errorLogger } from './errorLogger';
 import { buildLogReport } from './errorReport';
 import { createKeySequence } from './keySequence';
+import { sessionStore } from './storage';
 import { APP_VERSION } from '#lib/config/version.ts';
 
 describe('redact (SECURITY-v10 § 10)', () => {
@@ -49,6 +50,21 @@ describe('errorLogger & errorReport (DEBUGGING-v10 § 1 & § 2)', () => {
 		expect(cache.length).toBe(1);
 		expect(cache[0].message).toBe('Sample test error');
 		expect(cache[0].level).toBe('error');
+	});
+
+	it('очищає журнал і сповіщає підписників, навіть коли сховище відмовило', () => {
+		const remove = vi.spyOn(sessionStore, 'remove').mockReturnValue(false);
+		errorLogger.logError('Boom');
+		const listener = vi.fn();
+		const unsubscribe = errorLogger.subscribe(listener);
+
+		errorLogger.clear();
+		expect(remove).toHaveBeenCalledWith('logs_history');
+		expect(errorLogger.getCache()).toEqual([]);
+		expect(listener).toHaveBeenCalledTimes(1);
+
+		unsubscribe();
+		remove.mockRestore();
 	});
 
 	it('buildLogReport builds comprehensive report with header', () => {

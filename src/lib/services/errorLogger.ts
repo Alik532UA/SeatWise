@@ -172,9 +172,7 @@ class ErrorLogger {
 
 	clear(): void {
 		this.cache = [];
-		try {
-			sessionStore.remove(SESSION_STORAGE_KEY);
-		} catch {}
+		sessionStore.remove(SESSION_STORAGE_KEY); // фасад сам ловить і записує збій сховища
 		this.notify();
 	}
 
