@@ -318,16 +318,22 @@ export class SeatingController {
 		return String(id);
 	}
 
+	/** Введені імена за номером гостя. Порожній рядок лишає місце без імені, а не зсуває наступних. */
+	private customNames = $derived(this.namesInput.split('\n').map((n) => n.trim()));
+
+	/** Чи має гість ім'я, відмінне від позначення за замовчуванням. */
+	hasCustomName(id: number): boolean {
+		const name = this.customNames[id - 1];
+		return !!name && name !== this.getParticipantDefaultName(id);
+	}
+
 	/**
 	 * Список імен учасників, отриманий з поля вводу або згенерований за замовчуванням.
 	 */
 	participantNames = $derived.by(() => {
-		// Порожній рядок лишає місце без імені, а не зсуває всіх наступних.
-		const names = this.namesInput.split('\n').map((n) => n.trim());
-
 		const list: string[] = [];
 		for (let i = 1; i <= this.totalPeople; i++) {
-			list.push(names[i - 1] || this.getParticipantDefaultName(i));
+			list.push(this.getParticipantName(i));
 		}
 		return list;
 	});
@@ -359,7 +365,7 @@ export class SeatingController {
 	 * Отримує ім'я або позначення учасника за його ID (1-N).
 	 */
 	getParticipantName(id: number): string {
-		return this.participantNames[id - 1] || this.getParticipantDefaultName(id);
+		return this.customNames[id - 1] || this.getParticipantDefaultName(id);
 	}
 
 	/**

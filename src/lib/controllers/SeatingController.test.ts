@@ -296,6 +296,21 @@ describe('SeatingController (Runes State & Seating Logic)', () => {
 		controller.totalPeople = 3;
 		controller.namesInput = 'Олег\n\nАнна';
 		expect(controller.participantNames).toEqual(['Олег', '2', 'Анна']);
+		expect([1, 2, 3].map((id) => controller.hasCustomName(id))).toEqual([true, false, true]);
+	});
+
+	it('гості готового плану зберігають імена, коли кількість людей зменшили', () => {
+		const controller = new SeatingController();
+		controller.namesInput = 'Олег\nАнна\nІван\nМарія';
+		controller.rounds = [
+			[
+				[1, 2],
+				[3, 4]
+			]
+		];
+		controller.totalPeople = 2;
+		expect(controller.getParticipantName(4)).toBe('Марія');
+		expect(controller.formatAsText()).toContain('Іван, Марія');
 	});
 
 	it('неповний план каже, скільки пар зустрінеться, і в тексті для копіювання теж', async () => {

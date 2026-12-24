@@ -12,16 +12,6 @@
 
 	let viewMode = $state<'tables' | 'list'>('tables');
 
-	function hasCustomName(id: number): boolean {
-		const rawNames = seating.namesInput
-			.split('\n')
-			.map((n) => n.trim())
-			.filter((n) => n.length > 0);
-		return (
-			!!rawNames[id - 1] && seating.getParticipantName(id) !== seating.getParticipantDefaultName(id)
-		);
-	}
-
 	function handleKeydown(e: KeyboardEvent) {
 		if (e.key === 'Escape' && seating.isParticipantModalOpen) {
 			seating.closeParticipantModal();
@@ -32,7 +22,7 @@
 <svelte:window onkeydown={handleKeydown} />
 
 {#if seating.isParticipantModalOpen && participantId}
-	{@const isCustom = hasCustomName(participantId)}
+	{@const isCustom = seating.hasCustomName(participantId)}
 	<div
 		class="modal-backdrop"
 		role="presentation"
@@ -161,7 +151,7 @@
 										<!-- Companion seats -->
 										{#each item.companions as companionId, cIdx}
 											{@const angle = -90 + ((cIdx + 1) * 360) / totalSeats}
-											{@const companionCustom = hasCustomName(companionId)}
+											{@const companionCustom = seating.hasCustomName(companionId)}
 											<div
 												class="mini-seat-wrapper"
 												style="--seat-angle: {angle}deg; --seat-radius: 46px;"
@@ -190,7 +180,7 @@
 											<span class="preview-names">
 												{item.companions
 													.map((cId) =>
-														hasCustomName(cId) ? seating.getParticipantName(cId) : `#${cId}`
+														seating.hasCustomName(cId) ? seating.getParticipantName(cId) : `#${cId}`
 													)
 													.join(', ')}
 											</span>
@@ -218,7 +208,7 @@
 										</span>
 										<div class="linear-chips-row">
 											{#each item.companions as companionId}
-												{@const companionCustom = hasCustomName(companionId)}
+												{@const companionCustom = seating.hasCustomName(companionId)}
 												<button
 													type="button"
 													class="companion-chip"
