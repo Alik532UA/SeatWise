@@ -1,5 +1,6 @@
 {
 	"$schema": "https://inlang.com/schema/project-settings",
+	"skip_to_content": "Skip to content",
 	"app_title": "SeatWise - Seating Optimizer",
 	"app_subtitle": "Algorithm automatically calculates the maximum possible number of rounds without repeat meetings.",
 	"order_cta": "Order website / app / game",

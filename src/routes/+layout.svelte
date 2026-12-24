@@ -4,6 +4,7 @@
 	import { UIController } from '#lib/controllers/UIController.svelte.ts';
 	import { SeatingController } from '#lib/controllers/SeatingController.svelte.ts';
 	import { errorLogger } from '#lib/services/errorLogger.ts';
+	import SkipLink from '#lib/components/ui/SkipLink.svelte';
 	import Header from '#lib/components/ui/Header.svelte';
 	import SettingsModal from '#lib/components/ui/SettingsModal.svelte';
 	import ParticipantScheduleModal from '#lib/components/ui/ParticipantScheduleModal.svelte';
@@ -55,8 +56,9 @@
 </svelte:head>
 
 <div class="app-layout" data-theme={theme.theme}>
+	<SkipLink />
 	<Header />
-	<main>
+	<main id="main-content" tabindex="-1">
 		{@render children()}
 	</main>
 	<SettingsModal />
@@ -82,5 +84,10 @@
 		width: 100%;
 		max-width: 100%;
 		box-sizing: border-box;
+	}
+
+	/* Фокус сюди ставить лише посилання «Перейти до вмісту»: рамка довкола всієї сторінки зайва. */
+	main:focus {
+		outline: none;
 	}
 </style>
