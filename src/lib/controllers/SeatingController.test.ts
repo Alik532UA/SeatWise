@@ -1,6 +1,72 @@
-import { describe, it, expect, vi } from 'vitest';
+import { afterEach, describe, it, expect, vi } from 'vitest';
 import { SeatingController, indexToLetter } from './SeatingController.svelte';
 import { storage } from '#lib/services/storage.ts';
+import * as m from '../paraglide/messages';
+
+/** Контролер із готовим планом на чотирьох. */
+function withPlan(): SeatingController {
+	const controller = new SeatingController();
+	controller.rounds = [
+		[
+			[1, 2],
+			[3, 4]
+		]
+	];
+	return controller;
+}
+
+describe('Копіювання', () => {
+	afterEach(() => {
+		vi.unstubAllGlobals();
+		vi.restoreAllMocks();
+		vi.useRealTimers();
+	});
+
+	const denied = { writeText: () => Promise.reject(new Error('denied')) };
+
+	it.each([
+		['буфера немає', undefined],
+		['доступ заборонено', denied]
+	])('не каже «скопійовано», коли %s', async (_name, clipboard) => {
+		vi.stubGlobal('navigator', { clipboard });
+		vi.spyOn(console, 'error').mockImplementation(() => {});
+		const controller = withPlan();
+
+		await controller.copyParticipantSchedule(1);
+		expect(controller.isParticipantCopied).toBe(false);
+		expect(controller.isParticipantCopyFailed).toBe(true);
+
+		await controller.copyToClipboard();
+		expect(controller.isCopied).toBe(false);
+		expect(controller.errorMessage).toBe(m.error_copy_failed());
+	});
+
+	it('вдала спроба прибирає стару помилку й каже «скопійовано» лише про цього гостя', async () => {
+		vi.useFakeTimers();
+		const writeText = vi.fn().mockResolvedValue(undefined);
+		vi.stubGlobal('navigator', { clipboard: { writeText } });
+		const controller = withPlan();
+		controller.errorMessage = m.error_copy_failed();
+		controller.isParticipantCopyFailed = true;
+
+		await controller.copyToClipboard();
+		expect(controller.isCopied).toBe(true);
+		expect(controller.errorMessage).toBe('');
+
+		await controller.copyParticipantSchedule(1);
+		expect(controller.isParticipantCopied).toBe(true);
+		expect(controller.isParticipantCopyFailed).toBe(false);
+		expect(writeText).toHaveBeenLastCalledWith(controller.formatParticipantScheduleText(1));
+
+		controller.openParticipantModal(2);
+		expect(controller.isParticipantCopied).toBe(false);
+	});
+
+	it('текст помилки є обома мовами', () => {
+		expect(m.error_copy_failed({}, { locale: 'uk' })).toContain('Не вдалося');
+		expect(m.error_copy_failed({}, { locale: 'en' })).toContain('Could not copy');
+	});
+});
 
 describe('SeatingController (Runes State & Seating Logic)', () => {
 	it('initializes with default values including letter tables and number guests', () => {

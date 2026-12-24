@@ -185,7 +185,7 @@
 	</div>
 
 	{#if seating.errorMessage}
-		<div class="alert error">{seating.errorMessage}</div>
+		<div class="alert error" role="alert">{seating.errorMessage}</div>
 	{/if}
 
 	<CoverageNote {seating} />

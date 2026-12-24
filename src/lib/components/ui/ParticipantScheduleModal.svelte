@@ -232,6 +232,10 @@
 				</div>
 			</div>
 
+			{#if seating.isParticipantCopyFailed}
+				<p class="copy-error" role="alert">{m.error_copy_failed()}</p>
+			{/if}
+
 			<!-- Dialog Footer -->
 			<div class="dialog-footer">
 				<button
@@ -791,6 +795,15 @@
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
+	}
+
+	.copy-error {
+		margin: 0;
+		padding: 0.6rem 1.25rem;
+		background: var(--error-bg);
+		color: var(--error-text);
+		border-top: 1px solid var(--error-border);
+		font-size: 0.85rem;
 	}
 
 	.dialog-footer {

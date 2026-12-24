@@ -100,6 +100,7 @@ export class SeatingController {
 	isParticipantModalOpen = $state(false);
 	modalParticipantId = $state<number | null>(null);
 	isParticipantCopied = $state(false);
+	isParticipantCopyFailed = $state(false);
 
 	/**
 	 * Активний ID учасника (наведений або зафіксований).
@@ -205,6 +206,8 @@ export class SeatingController {
 		this.modalParticipantId = id;
 		this.selectedParticipantId = id;
 		this.isParticipantModalOpen = true;
+		this.isParticipantCopied = false;
+		this.isParticipantCopyFailed = false;
 	}
 
 	closeParticipantModal() {
@@ -272,16 +275,17 @@ export class SeatingController {
 		const text = this.formatParticipantScheduleText(id);
 		if (!text) return;
 
+		this.isParticipantCopied = false;
+		this.isParticipantCopyFailed = false;
 		try {
-			if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-				await navigator.clipboard.writeText(text);
-			}
+			await navigator.clipboard.writeText(text);
 			this.isParticipantCopied = true;
 			setTimeout(() => {
 				this.isParticipantCopied = false;
 			}, 2000);
 		} catch (e) {
 			console.error('Failed to copy participant schedule:', e);
+			this.isParticipantCopyFailed = true;
 		}
 	}
 
@@ -423,15 +427,17 @@ export class SeatingController {
 		const text = this.formatAsText();
 		if (!text) return;
 
+		this.isCopied = false;
 		try {
 			await navigator.clipboard.writeText(text);
 			this.isCopied = true;
+			if (this.errorMessage === m.error_copy_failed()) this.errorMessage = '';
 			setTimeout(() => {
 				this.isCopied = false;
 			}, 2000);
 		} catch (err) {
 			console.error('Failed to copy: ', err);
-			this.errorMessage = 'Помилка при копіюванні в буфер обміну.';
+			this.errorMessage = m.error_copy_failed();
 		}
 	}
 

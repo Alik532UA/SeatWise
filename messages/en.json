@@ -20,6 +20,7 @@
 	"error_max_capacity": "Error: Tables cannot accommodate this many people. Max: {max}.",
 	"copy_button": "Copy Result",
 	"copied": "Copied!",
+	"error_copy_failed": "Could not copy: the browser blocked access to the clipboard.",
 	"participants_list": "Participants Names (one per line)",
 	"participants_placeholder": "Enter names or leave empty for numbers...",
 	"onboarding_title": "Quick Seating Wizard",
