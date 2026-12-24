@@ -87,31 +87,26 @@
 					<Sparkle size={16} weight="fill" />
 					<span>{m.onboarding_title()}</span>
 				</div>
-				<button
-					type="button"
-					class="close-btn touch-target"
-					onclick={skip}
-					aria-label="Закрити майстер"
-				>
+				<button type="button" class="close-btn touch-target" onclick={skip} aria-label={m.close()}>
 					<X size={18} weight="bold" />
 				</button>
 			</header>
 
 			<!-- Progress steps -->
-			<div class="step-indicator" aria-label="Покроковий процес">
+			<div class="step-indicator" aria-label={m.wizard_steps()}>
 				<div class="step-pill" class:active={step === 1} class:done={step > 1}>
 					<span class="step-num">1</span>
-					<span class="step-text">Люди</span>
+					<span class="step-text">{m.wizard_people()}</span>
 				</div>
 				<div class="step-line" class:done={step > 1}></div>
 				<div class="step-pill" class:active={step === 2} class:done={step > 2}>
 					<span class="step-num">2</span>
-					<span class="step-text">Столи</span>
+					<span class="step-text">{m.view_tables()}</span>
 				</div>
 				<div class="step-line" class:done={step > 2}></div>
 				<div class="step-pill" class:active={step === 3}>
 					<span class="step-num">3</span>
-					<span class="step-text">Місця</span>
+					<span class="step-text">{m.wizard_seats()}</span>
 				</div>
 			</div>
 
@@ -130,12 +125,12 @@
 							min={2}
 							max={200}
 							id="wizard-people"
-							ariaLabel="Кількість людей"
+							ariaLabel={m.total_people()}
 						/>
 					</div>
 
 					<div class="quick-chips">
-						<span class="chips-label">Популярні формати:</span>
+						<span class="chips-label">{m.wizard_popular()}</span>
 						<div class="chips-list">
 							{#each [16, 20, 25, 36, 49, 64] as num}
 								<button
@@ -144,7 +139,7 @@
 									class:selected={seating.totalPeople === num}
 									onclick={() => setQuickPeople(num)}
 								>
-									{num} осіб
+									{m.wizard_people_count({ count: num })}
 								</button>
 							{/each}
 						</div>
@@ -165,22 +160,24 @@
 							min={1}
 							max={50}
 							id="wizard-tables"
-							ariaLabel="Кількість столів"
+							ariaLabel={m.table_count()}
 						/>
 					</div>
 
 					<div class="hint-box">
-						<span class="hint-title">Порада для нетворкінгу:</span>
+						<span class="hint-title">{m.wizard_tip()}</span>
 						<p>
-							Для <strong>{seating.totalPeople} учасників</strong> зазвичай чудово підходить
-							<strong>{Math.ceil(Math.sqrt(seating.totalPeople))}</strong> або
-							<strong>{Math.max(4, Math.round(seating.totalPeople / 5))}</strong> столів.
+							{m.wizard_tables_hint({
+								people: seating.totalPeople,
+								first: Math.ceil(Math.sqrt(seating.totalPeople)),
+								second: Math.max(4, Math.round(seating.totalPeople / 5))
+							})}
 						</p>
-						<p style="margin-top: 0.4rem; font-size: 0.8rem; opacity: 0.85;">
-							Столи позначаються літерами ({seating.getTableLabel(0)}, {seating.getTableLabel(1)}, {seating.getTableLabel(
-								2
-							)}...), щоб не плутати їх із гостями.
-						</p>
+						{#if seating.tableNaming === 'letters'}
+							<p style="margin-top: 0.4rem; font-size: 0.8rem; opacity: 0.85;">
+								{m.wizard_letters_hint()}
+							</p>
+						{/if}
 					</div>
 				</div>
 			{:else if step === 3}
@@ -198,7 +195,7 @@
 							min={2}
 							max={30}
 							id="wizard-capacity"
-							ariaLabel="Місць за столом"
+							ariaLabel={m.table_capacity()}
 						/>
 					</div>
 
@@ -224,7 +221,7 @@
 								</span>
 							</div>
 							<button type="button" class="fix-btn" onclick={fixCapacity}>
-								Встановити {minSeatsNeeded} місць
+								{m.wizard_fix_capacity({ count: minSeatsNeeded })}
 							</button>
 						{/if}
 					</div>

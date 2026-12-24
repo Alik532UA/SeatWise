@@ -48,14 +48,14 @@
 		>
 			<RocketLaunch size={16} weight="bold" />
 			<span class="cta-full-text">{m.order_cta()}</span>
-			<span class="cta-short-text">{m.order_cta_short?.() || 'Замовити сайт ↗'}</span>
+			<span class="cta-short-text">{m.order_cta_short()}</span>
 			<span class="cta-arrow"><ArrowSquareOut size={14} weight="bold" /></span>
 		</a>
 
 		<div
 			class="skin-select-box"
 			role="radiogroup"
-			aria-label={m.ui_variant?.() || 'Варіант UI'}
+			aria-label={m.ui_variant()}
 			data-testid="skin-select-group"
 		>
 			<button
@@ -97,8 +97,8 @@
 			type="button"
 			class="settings-btn touch-target"
 			onclick={() => ui.toggleSettings()}
-			title={m.settings?.() || 'Налаштування'}
-			aria-label={m.settings?.() || 'Налаштування'}
+			title={m.settings()}
+			aria-label={m.settings()}
 			data-testid="settings-open-btn"
 		>
 			<Gear size={18} weight="bold" />
@@ -108,8 +108,8 @@
 			type="button"
 			class="theme-toggle touch-target"
 			onclick={() => theme.toggle()}
-			title="Toggle Theme"
-			aria-label="Toggle Theme"
+			title={m.toggle_theme()}
+			aria-label={m.toggle_theme()}
 		>
 			{#if theme.theme === 'light'}
 				<Moon size={18} weight="bold" />
@@ -118,7 +118,7 @@
 			{/if}
 		</button>
 
-		<div class="lang-switcher" role="group" aria-label="Language selection">
+		<div class="lang-switcher" role="group" aria-label={m.language()}>
 			{#each locales as l}
 				<button
 					type="button"

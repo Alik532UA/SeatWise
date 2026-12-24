@@ -151,7 +151,7 @@
 				</div>
 
 				<div class="summary-right">
-					<span class="toggle-text">{rawNamesCount > 0 ? 'Редагувати' : 'Ввести імена'}</span>
+					<span class="toggle-text">{rawNamesCount > 0 ? m.names_edit() : m.names_enter()}</span>
 					<CaretDown size={14} weight="bold" class="toggle-chevron" />
 				</div>
 			</summary>
@@ -166,7 +166,7 @@
 							type="button"
 							class="btn-clear-names"
 							onclick={() => (seating.namesInput = '')}
-							title="Очистити список імен"
+							title={m.names_clear()}
 						>
 							<Trash size={14} weight="bold" />
 							<span>{m.reset()}</span>

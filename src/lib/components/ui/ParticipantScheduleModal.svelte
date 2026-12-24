@@ -60,7 +60,7 @@
 				</div>
 
 				<!-- View Mode Toggle (Tables vs List) -->
-				<div class="view-mode-toggle" role="group" aria-label="Режим перегляду">
+				<div class="view-mode-toggle" role="group" aria-label={m.view_mode()}>
 					<button
 						type="button"
 						class="view-mode-btn"

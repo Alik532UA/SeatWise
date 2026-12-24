@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { Minus, Plus } from 'phosphor-svelte';
+	import * as m from '#lib/paraglide/messages.js';
 
 	interface Props {
 		value: number;
@@ -52,8 +53,8 @@
 		class="stepper-btn btn-minus touch-target"
 		onclick={decrement}
 		disabled={disabled || value <= min}
-		aria-label="Зменшити {ariaLabel}"
-		title="Зменшити"
+		aria-label="{m.decrease()} {ariaLabel}"
+		title={m.decrease()}
 	>
 		<Minus size={16} weight="bold" />
 	</button>
@@ -77,8 +78,8 @@
 		class="stepper-btn btn-plus touch-target"
 		onclick={increment}
 		disabled={disabled || value >= max}
-		aria-label="Збільшити {ariaLabel}"
-		title="Збільшити"
+		aria-label="{m.increase()} {ariaLabel}"
+		title={m.increase()}
 	>
 		<Plus size={16} weight="bold" />
 	</button>
