@@ -103,6 +103,25 @@ describe('SeatingController (Runes State & Seating Logic)', () => {
 		expect(controller.rounds.length).toBe(0);
 	});
 
+	it('відмова через брак місць лишає попередній план', async () => {
+		const controller = new SeatingController();
+		const plan = [
+			[
+				[1, 2],
+				[3, 4]
+			]
+		];
+		controller.rounds = plan;
+		controller.totalPeople = 100;
+		controller.tableCount = 5;
+		controller.tableCapacity = 10;
+
+		await controller.calculate();
+		expect(controller.errorMessage).toContain('50');
+		expect(controller.rounds).toEqual(plan);
+		expect(controller.isCalculating).toBe(false);
+	});
+
 	it('resets state to defaults', () => {
 		const controller = new SeatingController();
 		controller.totalPeople = 40;

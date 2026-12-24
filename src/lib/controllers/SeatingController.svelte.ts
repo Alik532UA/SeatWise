@@ -465,13 +465,14 @@ export class SeatingController {
 		this.run?.cancel();
 		this.isCalculating = false;
 		this.errorMessage = '';
-		this.rounds = [];
 
+		// Відмова не чіпає попередній план: очищення одразу стерло б його і зі сховища.
 		if (this.totalPeople > this.tableCount * this.tableCapacity) {
 			this.errorMessage = m.error_max_capacity({ max: this.tableCount * this.tableCapacity });
 			return;
 		}
 
+		this.rounds = [];
 		this.isCalculating = true;
 		const run = runSeating({
 			totalPeople: this.totalPeople,
