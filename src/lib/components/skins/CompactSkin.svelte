@@ -108,7 +108,7 @@
 					{seating.isComplete ? m.rounds_needed() : m.rounds_planned()}:
 					<strong>{seating.rounds.length}</strong>
 				</span>
-				<span class="meta-tag">{m.total_people()}: <strong>{seating.totalPeople}</strong></span>
+				<span class="meta-tag">{m.total_people()}: <strong>{seating.coverage.people}</strong></span>
 			</div>
 			<button
 				type="button"

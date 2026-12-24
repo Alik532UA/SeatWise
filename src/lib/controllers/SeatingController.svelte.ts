@@ -346,7 +346,9 @@ export class SeatingController {
 		if (!query) return [];
 
 		const matches: Array<{ id: number; name: string }> = [];
-		for (let i = 1; i <= this.totalPeople; i++) {
+		// Шукаємо серед гостей готового плану, навіть якщо кількість людей уже змінили.
+		const people = this.coverage.people || this.totalPeople;
+		for (let i = 1; i <= people; i++) {
 			const name = this.getParticipantName(i);
 			const label = String(i);
 			if (
@@ -390,7 +392,12 @@ export class SeatingController {
 		if (this.rounds.length === 0) return '';
 
 		let text = `${m.app_title()}\n`;
-		text += `${m.total_people()}: ${this.totalPeople}, ${m.table_count()}: ${this.tableCount}, ${m.table_capacity()}: ${this.tableCapacity}\n`;
+		// Числа беруться з плану: поля вводу могли змінити вже після розрахунку.
+		const tables = Math.max(
+			...this.rounds.map((round) => round.filter((t) => t.length > 0).length)
+		);
+		const seats = Math.max(...this.rounds.flat().map((table) => table.length));
+		text += `${m.total_people()}: ${this.coverage.people}, ${m.table_count()}: ${tables}, ${m.table_capacity()}: ${seats}\n`;
 		if (!this.isComplete) {
 			text += `${m.coverage_partial({ rounds: this.rounds.length, percent: this.coveragePercent })}\n`;
 		}

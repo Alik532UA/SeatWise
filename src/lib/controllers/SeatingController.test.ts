@@ -291,6 +291,27 @@ describe('SeatingController (Runes State & Seating Logic)', () => {
 		expect(controller.filteredParticipants).toEqual([{ id: 2, name: 'Анна' }]);
 	});
 
+	it('шапка тексту й пошук описують готовий план, а не змінені поля', () => {
+		const controller = new SeatingController();
+		controller.rounds = [
+			[
+				[1, 2],
+				[3, 4]
+			]
+		];
+		controller.totalPeople = 100;
+		controller.tableCount = 5;
+		controller.tableCapacity = 10;
+
+		expect(controller.formatAsText().split('\n')[1]).toMatch(/: 4, .*: 2, .*: 2$/);
+		controller.searchQuery = '50';
+		expect(controller.filteredParticipants).toEqual([]);
+
+		controller.totalPeople = 2;
+		controller.searchQuery = '4';
+		expect(controller.filteredParticipants).toEqual([{ id: 4, name: '4' }]);
+	});
+
 	it('порожній рядок у списку імен не зсуває наступних', () => {
 		const controller = new SeatingController();
 		controller.totalPeople = 3;
