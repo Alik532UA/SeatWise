@@ -346,7 +346,7 @@ export class SeatingController {
 			if (
 				name.toLowerCase().includes(query) ||
 				label === query ||
-				this.getTableLabel(i - 1).toLowerCase() === query
+				this.getParticipantDefaultName(i).toLowerCase() === query
 			) {
 				matches.push({ id: i, name });
 				if (matches.length >= 8) break;

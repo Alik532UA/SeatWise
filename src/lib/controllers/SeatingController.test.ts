@@ -273,6 +273,24 @@ describe('SeatingController (Runes State & Seating Logic)', () => {
 		expect(controller.selectedParticipantId).toBeNull();
 	});
 
+	it('пошук гостя зважає на позначення гостей, а не столів', () => {
+		const controller = new SeatingController();
+		controller.totalPeople = 4;
+		controller.namesInput = 'Олег\nАнна\nІван\nМарія';
+		controller.setTableNaming('letters');
+		controller.setParticipantNaming('numbers');
+
+		controller.searchQuery = 'b';
+		expect(controller.filteredParticipants).toEqual([]);
+		controller.searchQuery = '2';
+		expect(controller.filteredParticipants).toEqual([{ id: 2, name: 'Анна' }]);
+
+		controller.setTableNaming('numbers');
+		controller.setParticipantNaming('letters');
+		controller.searchQuery = 'b';
+		expect(controller.filteredParticipants).toEqual([{ id: 2, name: 'Анна' }]);
+	});
+
 	it('порожній рядок у списку імен не зсуває наступних', () => {
 		const controller = new SeatingController();
 		controller.totalPeople = 3;
