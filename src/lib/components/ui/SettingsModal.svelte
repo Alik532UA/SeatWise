@@ -7,6 +7,7 @@
 		type TableColorMode
 	} from '#lib/controllers/SeatingController.svelte.ts';
 	import * as m from '#lib/paraglide/messages.js';
+	import FontSetting from './FontSetting.svelte';
 	import { X, Gear, Palette, TextAa } from 'phosphor-svelte';
 
 	const ui = getContext<UIController>('ui');
@@ -56,6 +57,8 @@
 			</div>
 
 			<div class="dialog-content">
+				<FontSetting />
+
 				<!-- 1. Labeling format -->
 				<section class="settings-section">
 					<div class="section-title-wrap">

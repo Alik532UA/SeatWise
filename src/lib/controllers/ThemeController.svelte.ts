@@ -9,7 +9,7 @@ export const COLOR_SCHEME: Readonly<Record<Theme, 'only light' | 'dark'>> = {
 };
 
 export function themeFirstFrame(storagePrefix: string) {
-	return { key: `${storagePrefix}theme`, scheme: COLOR_SCHEME };
+	return { key: `${storagePrefix}theme`, fontKey: `${storagePrefix}font`, scheme: COLOR_SCHEME };
 }
 
 /**

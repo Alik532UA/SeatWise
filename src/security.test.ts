@@ -25,6 +25,7 @@ describe('Security & Storage Isolation (SECURITY-v10 & STORAGE-NAMESPACE-v10)', 
 
 		expect(firstFrame).toEqual({
 			key: `${STORAGE_PREFIX}theme`,
+			fontKey: `${STORAGE_PREFIX}font`,
 			scheme: { light: 'only light', dark: 'dark' }
 		});
 		expect(appHtml).toContain('meta[name="theme-first-frame"]');
@@ -73,9 +74,12 @@ describe('Security & Storage Isolation (SECURITY-v10 & STORAGE-NAMESPACE-v10)', 
 
 		const metadata = JSON.stringify(themeFirstFrame(STORAGE_PREFIX));
 		const dark = run(metadata, 'dark');
-		expect(dark.reads).toEqual([`${STORAGE_PREFIX}theme`]);
+		expect(dark.reads).toEqual([`${STORAGE_PREFIX}font`, `${STORAGE_PREFIX}theme`]);
 		expect(dark.attributes.get('data-theme')).toBe('dark');
 		expect(dark.attributes.get('color-scheme')).toBe('dark');
+
+		expect(dark.attributes.has('data-font')).toBe(false);
+		expect(run(metadata, 'previous').attributes.get('data-font')).toBe('previous');
 
 		const invalid = run(metadata, 'constructor');
 		expect(invalid.attributes.has('data-theme')).toBe(false);

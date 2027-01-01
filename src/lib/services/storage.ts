@@ -3,6 +3,7 @@ import { STORAGE_PREFIX } from './storagePrefix';
 
 export type StorageKey =
 	| 'theme'
+	| 'font'
 	| 'skin'
 	| 'onboarding_completed'
 	| 'table_color_mode'
