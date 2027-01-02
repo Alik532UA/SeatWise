@@ -1,6 +1,5 @@
 <script lang="ts">
-	import { getContext } from 'svelte';
-	import type { SeatingController } from '#lib/controllers/SeatingController.svelte.ts';
+	import { getSeatingController } from '#lib/controllers/SeatingController.svelte.ts';
 	import * as m from '#lib/paraglide/messages.js';
 	import CoverageNote from '#lib/components/ui/CoverageNote.svelte';
 	import NumberStepper from '#lib/components/ui/NumberStepper.svelte';
@@ -15,11 +14,10 @@
 		CaretDown,
 		Trash,
 		MagnifyingGlass,
-		User,
 		X
 	} from 'phosphor-svelte';
 
-	const seating = getContext<SeatingController>('seating');
+	const seating = getSeatingController();
 
 	let galleryWidth = $state(1200);
 
@@ -241,7 +239,7 @@
 		</div>
 
 		<div class="visual-rounds" bind:clientWidth={galleryWidth}>
-			{#each seating.rounds as round, rIndex}
+			{#each seating.rounds as round, rIndex (rIndex)}
 				<div class="round-section">
 					<div class="round-title">
 						<span class="sparkle"><Sparkle size={18} weight="fill" /></span>
@@ -250,9 +248,9 @@
 					</div>
 
 					<div class="table-gallery">
-						{#each getBalancedRows(round) as tableRow}
+						{#each getBalancedRows(round) as tableRow, rowIndex (rowIndex)}
 							<div class="table-gallery-row">
-								{#each tableRow as { table, tIndex }}
+								{#each tableRow as { table, tIndex } (tIndex)}
 									{@const tableColor = seating.getTableColor(tIndex)}
 									{@const isTableActive =
 										seating.activeParticipantId !== null &&
@@ -272,7 +270,7 @@
 											</div>
 
 											<div class="table-participants">
-												{#each table as person, pIndex}
+												{#each table as person, pIndex (person)}
 													{@const isPersonActive = seating.activeParticipantId === person}
 													{@const isPersonSelected = seating.selectedParticipantId === person}
 													<div

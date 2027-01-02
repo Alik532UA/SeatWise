@@ -1,3 +1,4 @@
+import { createContext } from 'svelte';
 import { browser } from '$app/env';
 import { storage } from '#lib/services/storage.ts';
 
@@ -29,17 +30,18 @@ export class ThemeController {
 
 	toggle() {
 		this.theme = this.theme === 'dark' ? 'light' : 'dark';
+		// Запис у сховище — у мутаторі, а не в ефекті (SVELTE-CORE § 1.9).
+		if (browser) storage.set('theme', this.theme);
 	}
 
 	/**
-	 * Синхронізує стан з DOM та сховищем.
+	 * Синхронізує поточну тему з DOM (без перезапису системного вибору у сховищі).
 	 * Має викликатися всередині $effect у компоненті.
 	 */
 	sync() {
 		if (!browser) return;
 
 		document.documentElement.setAttribute('data-theme', this.theme);
-		storage.set('theme', this.theme);
 
 		const meta = document.querySelector('meta[name="color-scheme"]');
 		if (meta) {
@@ -47,3 +49,6 @@ export class ThemeController {
 		}
 	}
 }
+
+/** get кидає missing_context, якщо провайдер не поставив контекст вище за деревом (SVELTE-CORE § 3.3). */
+export const [getThemeController, setThemeController] = createContext<ThemeController>();

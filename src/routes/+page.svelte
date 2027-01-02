@@ -1,15 +1,14 @@
 <script lang="ts">
-	import { getContext } from 'svelte';
-	import type { UIController } from '#lib/controllers/UIController.svelte.ts';
-	import type { SeatingController } from '#lib/controllers/SeatingController.svelte.ts';
+	import { getUIController } from '#lib/controllers/UIController.svelte.ts';
+	import { getSeatingController } from '#lib/controllers/SeatingController.svelte.ts';
 	import ProfessionalSkin from '#lib/components/skins/ProfessionalSkin.svelte';
 	import CompactSkin from '#lib/components/skins/CompactSkin.svelte';
 	import VisualSkin from '#lib/components/skins/VisualSkin.svelte';
 	import OnboardingWizard from '#lib/components/ui/OnboardingWizard.svelte';
 	import ParticipantFloatingBar from '#lib/components/ui/ParticipantFloatingBar.svelte';
 
-	const ui = getContext<UIController>('ui');
-	const seating = getContext<SeatingController>('seating');
+	const ui = getUIController();
+	const seating = getSeatingController();
 
 	function handleWindowClick(event: MouseEvent) {
 		if (seating.selectedParticipantId === null) return;

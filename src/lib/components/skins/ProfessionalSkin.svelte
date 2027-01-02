@@ -1,12 +1,11 @@
 <script lang="ts">
-	import { getContext } from 'svelte';
-	import type { SeatingController } from '#lib/controllers/SeatingController.svelte.ts';
+	import { getSeatingController } from '#lib/controllers/SeatingController.svelte.ts';
 	import * as m from '#lib/paraglide/messages.js';
 	import CoverageNote from '#lib/components/ui/CoverageNote.svelte';
 	import { Sparkle, ArrowsCounterClockwise, Copy, Check, Target, Users } from 'phosphor-svelte';
 	import NumberStepper from '#lib/components/ui/NumberStepper.svelte';
 
-	const seating = getContext<SeatingController>('seating');
+	const seating = getSeatingController();
 </script>
 
 <div
@@ -120,11 +119,11 @@
 		</div>
 
 		<div class="rounds-grid">
-			{#each seating.rounds as round, rIndex}
+			{#each seating.rounds as round, rIndex (rIndex)}
 				<div class="round-card">
 					<h3>{m.round()} {rIndex + 1}</h3>
 					<div class="tables-list">
-						{#each round as table, tIndex}
+						{#each round as table, tIndex (tIndex)}
 							{#if table.length > 0}
 								<div
 									class="table-row"
@@ -133,7 +132,7 @@
 								>
 									<span class="table-label">{m.table()} {seating.getTableLabel(tIndex)}</span>
 									<div class="participants-grid">
-										{#each table as person}
+										{#each table as person (person)}
 											<button
 												type="button"
 												class="person-avatar touch-target"

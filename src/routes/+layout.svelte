@@ -1,8 +1,15 @@
 <script lang="ts">
-	import { onMount, setContext } from 'svelte';
-	import { ThemeController, themeFirstFrame } from '#lib/controllers/ThemeController.svelte.ts';
-	import { UIController } from '#lib/controllers/UIController.svelte.ts';
-	import { SeatingController } from '#lib/controllers/SeatingController.svelte.ts';
+	import { onMount } from 'svelte';
+	import {
+		ThemeController,
+		setThemeController,
+		themeFirstFrame
+	} from '#lib/controllers/ThemeController.svelte.ts';
+	import { UIController, setUIController } from '#lib/controllers/UIController.svelte.ts';
+	import {
+		SeatingController,
+		setSeatingController
+	} from '#lib/controllers/SeatingController.svelte.ts';
 	import { errorLogger } from '#lib/services/errorLogger.ts';
 	import SkipLink from '#lib/components/ui/SkipLink.svelte';
 	import Header from '#lib/components/ui/Header.svelte';
@@ -19,9 +26,9 @@
 	const ui = new UIController();
 	const seating = new SeatingController();
 
-	setContext('theme', theme);
-	setContext('ui', ui);
-	setContext('seating', seating);
+	setThemeController(theme);
+	setUIController(ui);
+	setSeatingController(seating);
 
 	onMount(() => {
 		const onRejection = (e: PromiseRejectionEvent) => {

@@ -1,3 +1,4 @@
+import { createContext } from 'svelte';
 import { measureCoverage } from '../algorithms/seating';
 import { runSeating, type SeatingRun } from '../services/seatingRunner';
 import type { SeatingPlan } from '../types/seating';
@@ -527,3 +528,6 @@ export class SeatingController {
 		storage.remove('rounds');
 	}
 }
+
+/** get кидає missing_context, якщо провайдер не поставив контекст вище за деревом (SVELTE-CORE § 3.3). */
+export const [getSeatingController, setSeatingController] = createContext<SeatingController>();

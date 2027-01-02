@@ -1,7 +1,6 @@
 <script lang="ts">
-	import { getContext } from 'svelte';
-	import type { SeatingController } from '#lib/controllers/SeatingController.svelte.ts';
-	import type { UIController } from '#lib/controllers/UIController.svelte.ts';
+	import { getSeatingController } from '#lib/controllers/SeatingController.svelte.ts';
+	import { getUIController } from '#lib/controllers/UIController.svelte.ts';
 	import * as m from '#lib/paraglide/messages.js';
 	import NumberStepper from './NumberStepper.svelte';
 	import {
@@ -16,8 +15,8 @@
 		X
 	} from 'phosphor-svelte';
 
-	const seating = getContext<SeatingController>('seating');
-	const ui = getContext<UIController>('ui');
+	const seating = getSeatingController();
+	const ui = getUIController();
 
 	let step = $state(1);
 
@@ -132,7 +131,7 @@
 					<div class="quick-chips">
 						<span class="chips-label">{m.wizard_popular()}</span>
 						<div class="chips-list">
-							{#each [16, 20, 25, 36, 49, 64] as num}
+							{#each [16, 20, 25, 36, 49, 64] as num (num)}
 								<button
 									type="button"
 									class="chip-btn"

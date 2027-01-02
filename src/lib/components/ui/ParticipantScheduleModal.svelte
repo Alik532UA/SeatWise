@@ -1,10 +1,9 @@
 <script lang="ts">
-	import { getContext } from 'svelte';
-	import type { SeatingController } from '#lib/controllers/SeatingController.svelte.ts';
+	import { getSeatingController } from '#lib/controllers/SeatingController.svelte.ts';
 	import * as m from '#lib/paraglide/messages.js';
-	import { X, Copy, Check, Armchair, List, Sparkle, Users } from 'phosphor-svelte';
+	import { X, Copy, Check, Armchair, List, Users } from 'phosphor-svelte';
 
-	const seating = getContext<SeatingController>('seating');
+	const seating = getSeatingController();
 
 	const participantId = $derived(seating.modalParticipantId);
 	const participantName = $derived(participantId ? seating.getParticipantName(participantId) : '');
@@ -113,7 +112,7 @@
 					{#if viewMode === 'tables'}
 						<!-- Tables View (Default) -->
 						<div class="rounds-grid-tables">
-							{#each schedule as item}
+							{#each schedule as item (item.roundNumber)}
 								{@const totalSeats = item.companions.length + 1}
 								<div class="mini-table-card" style="--tbl-col: {item.tableColor};">
 									<div class="mini-card-header">
@@ -149,7 +148,7 @@
 										</div>
 
 										<!-- Companion seats -->
-										{#each item.companions as companionId, cIdx}
+										{#each item.companions as companionId, cIdx (companionId)}
 											{@const angle = -90 + ((cIdx + 1) * 360) / totalSeats}
 											{@const companionCustom = seating.hasCustomName(companionId)}
 											<div
@@ -192,7 +191,7 @@
 					{:else}
 						<!-- List View (Single-column, 1-row-per-item) -->
 						<div class="rounds-list-linear">
-							{#each schedule as item}
+							{#each schedule as item (item.roundNumber)}
 								<div class="linear-round-row">
 									<div class="linear-round-meta">
 										<span class="linear-round-number">{m.round()} {item.roundNumber}</span>
@@ -207,7 +206,7 @@
 											<Users size={15} weight="bold" />
 										</span>
 										<div class="linear-chips-row">
-											{#each item.companions as companionId}
+											{#each item.companions as companionId (companionId)}
 												{@const companionCustom = seating.hasCustomName(companionId)}
 												<button
 													type="button"

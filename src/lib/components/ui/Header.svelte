@@ -1,21 +1,20 @@
 <script lang="ts">
-	import { getContext } from 'svelte';
-	import type { ThemeController } from '#lib/controllers/ThemeController.svelte.ts';
-	import type { UIController } from '#lib/controllers/UIController.svelte.ts';
-	import type { SeatingController } from '#lib/controllers/SeatingController.svelte.ts';
+	import { getThemeController } from '#lib/controllers/ThemeController.svelte.ts';
+	import { getUIController } from '#lib/controllers/UIController.svelte.ts';
+	import { getSeatingController } from '#lib/controllers/SeatingController.svelte.ts';
 	import * as m from '#lib/paraglide/messages.js';
 	import { setLocale, getLocale, locales } from '#lib/paraglide/runtime.js';
 	import { RocketLaunch, ArrowSquareOut, Sun, Moon, Compass, Gear } from 'phosphor-svelte';
 
-	const theme = getContext<ThemeController>('theme');
-	const ui = getContext<UIController>('ui');
-	const seating = getContext<SeatingController>('seating');
+	const theme = getThemeController();
+	const ui = getUIController();
+	const seating = getSeatingController();
 
-	const handleLocaleChange = (newLocale: string) => {
+	const handleLocaleChange = (newLocale: (typeof locales)[number]) => {
 		if (seating) {
 			seating.saveState();
 		}
-		setLocale(newLocale as any);
+		setLocale(newLocale);
 	};
 </script>
 
@@ -119,7 +118,7 @@
 		</button>
 
 		<div class="lang-switcher" role="group" aria-label={m.language()}>
-			{#each locales as l}
+			{#each locales as l (l)}
 				<button
 					type="button"
 					class="lang-btn"

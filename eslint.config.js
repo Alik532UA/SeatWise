@@ -1,60 +1,97 @@
-import svelteParser from 'svelte-eslint-parser';
 import sveltePlugin from 'eslint-plugin-svelte';
-import tsPlugin from '@typescript-eslint/eslint-plugin';
-import tsParser from '@typescript-eslint/parser';
+import { defineConfig } from 'eslint/config';
 import prettierConfig from 'eslint-config-prettier';
+import ts from 'typescript-eslint';
 
-export default [
-	{
-		ignores: ['build/', '.svelte-kit/', 'dist/', 'node_modules/', 'static/', 'src/lib/paraglide/']
-	},
-	{
-		files: ['*.js', '*.mjs', 'scripts/**/*.mjs'],
-		languageOptions: {
-			parser: tsParser,
-			parserOptions: {
-				project: null
-			}
-		},
-		rules: {
-			'no-undef': 'off'
-		}
-	},
-	{
-		files: ['src/**/*.ts', 'tests/**/*.ts'],
-		languageOptions: {
-			parser: tsParser,
-			parserOptions: {
-				project: null
-			}
-		},
-		plugins: {
-			'@typescript-eslint': tsPlugin
-		},
-		rules: {
-			...tsPlugin.configs.recommended.rules,
-			'@typescript-eslint/no-explicit-any': 'warn',
-			'@typescript-eslint/no-unused-vars': [
-				'warn',
-				{ argsIgnorePattern: '^_', varsIgnorePattern: '^_' }
+const storageMessage = 'Use #lib/services/storage.ts.';
+const BASE_RULES = {
+	'no-restricted-imports': [
+		'error',
+		{
+			paths: [
+				{
+					name: 'svelte/store',
+					importNames: ['writable', 'readable', 'derived'],
+					message: 'Svelte 5: $state / $derived.'
+				},
+				{
+					name: '$app/stores',
+					message: 'SvelteKit 3: $app/stores видалено, бери з $app/state.'
+				},
+				{
+					name: 'svelte',
+					importNames: ['createEventDispatcher'],
+					message: 'Колбек-пропси замість подій компонента.'
+				}
 			]
 		}
-	},
+	],
+	'no-restricted-syntax': [
+		'error',
+		{
+			selector:
+				'CallExpression[callee.property.name=/^toLocale(Date|Time)?String$/]:matches([arguments.length=0], [arguments.0.type="Identifier"][arguments.0.name="undefined"], [arguments.0.type="UnaryExpression"][arguments.0.operator="void"], [arguments.0.type="ArrayExpression"][arguments.0.elements.length=0])',
+			message: 'Локаль передається явно.'
+		},
+		{
+			selector:
+				':matches(NewExpression, CallExpression):matches([callee.object.name="Intl"], [callee.object.property.name="Intl"]):matches([arguments.length=0], [arguments.0.type="Identifier"][arguments.0.name="undefined"], [arguments.0.type="UnaryExpression"][arguments.0.operator="void"], [arguments.0.type="ArrayExpression"][arguments.0.elements.length=0])',
+			message: 'Intl.* отримує локаль явно.'
+		},
+		{
+			selector: 'VariableDeclarator[init.type="Identifier"][init.name="Intl"]',
+			message: 'Intl.X(локаль) напряму: псевдонім Intl ховає виклик від перевірки локалі.'
+		}
+	],
+	'no-eval': 'error',
+	'no-implied-eval': 'error',
+	'no-new-func': 'error',
+	'no-script-url': 'error',
+	'@typescript-eslint/no-explicit-any': 'error',
+	'@typescript-eslint/ban-ts-comment': ['error', { 'ts-expect-error': 'allow-with-description' }],
+	'@typescript-eslint/no-unused-vars': [
+		'warn',
+		{ argsIgnorePattern: '^_', varsIgnorePattern: '^_' }
+	],
+	'svelte/no-at-html-tags': 'error',
+	'svelte/require-each-key': 'error',
+	'svelte/valid-compile': 'error',
+	'svelte/prefer-svelte-reactivity': 'error',
+	'svelte/no-navigation-without-resolve': 'error',
+	'svelte/no-inspect': 'error'
+};
+
+export default defineConfig(
 	{
-		files: ['src/**/*.svelte'],
+		ignores: [
+			'build/',
+			'.svelte-kit/',
+			'dist/',
+			'node_modules/',
+			'static/',
+			'coverage/',
+			'playwright-report/',
+			'test-results/',
+			'src/lib/paraglide/'
+		]
+	},
+	...ts.configs.recommended,
+	...sveltePlugin.configs.recommended,
+	{
+		files: ['**/*.svelte', '**/*.svelte.ts'],
 		languageOptions: {
-			parser: svelteParser,
 			parserOptions: {
-				parser: tsParser,
+				parser: ts.parser,
 				extraFileExtensions: ['.svelte']
 			}
-		},
-		plugins: {
-			svelte: sveltePlugin
-		},
-		rules: {
-			...sveltePlugin.configs.recommended.rules
 		}
+	},
+	{
+		rules: BASE_RULES
+	},
+	{
+		files: ['**/*.svelte'],
+		rules: { 'no-undef': 'off' }
 	},
 	{
 		files: ['src/**/*.{ts,js,svelte}'],
@@ -62,15 +99,15 @@ export default [
 		rules: {
 			'no-restricted-globals': [
 				'error',
-				{ name: 'localStorage', message: 'Use #lib/services/storage.ts.' },
-				{ name: 'sessionStorage', message: 'Use #lib/services/storage.ts.' }
+				{ name: 'localStorage', message: storageMessage },
+				{ name: 'sessionStorage', message: storageMessage }
 			],
 			'no-restricted-properties': [
 				'error',
-				{ object: 'window', property: 'localStorage', message: 'Use the storage facade.' },
-				{ object: 'window', property: 'sessionStorage', message: 'Use the storage facade.' },
-				{ object: 'globalThis', property: 'localStorage', message: 'Use the storage facade.' },
-				{ object: 'globalThis', property: 'sessionStorage', message: 'Use the storage facade.' }
+				...['window', 'globalThis', 'self'].flatMap((object) => [
+					{ object, property: 'localStorage', message: storageMessage },
+					{ object, property: 'sessionStorage', message: storageMessage }
+				])
 			]
 		}
 	},
@@ -82,4 +119,4 @@ export default [
 		}
 	},
 	prettierConfig
-];
+);

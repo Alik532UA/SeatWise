@@ -1,9 +1,8 @@
 <script lang="ts">
-	import { getContext } from 'svelte';
-	import type { SeatingController } from '#lib/controllers/SeatingController.svelte.ts';
+	import { getSeatingController } from '#lib/controllers/SeatingController.svelte.ts';
 	import * as m from '#lib/paraglide/messages.js';
 
-	const seating = getContext<SeatingController>('seating');
+	const seating = getSeatingController();
 </script>
 
 <div class="naming-controls-panel" data-testid="naming-controls">

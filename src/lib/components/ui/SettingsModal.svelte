@@ -1,17 +1,15 @@
 <script lang="ts">
-	import { getContext } from 'svelte';
-	import type { UIController } from '#lib/controllers/UIController.svelte.ts';
+	import { getUIController } from '#lib/controllers/UIController.svelte.ts';
 	import {
-		SeatingController,
-		TABLE_PALETTE,
-		type TableColorMode
+		getSeatingController,
+		TABLE_PALETTE
 	} from '#lib/controllers/SeatingController.svelte.ts';
 	import * as m from '#lib/paraglide/messages.js';
 	import FontSetting from './FontSetting.svelte';
 	import { X, Gear, Palette, TextAa } from 'phosphor-svelte';
 
-	const ui = getContext<UIController>('ui');
-	const seating = getContext<SeatingController>('seating');
+	const ui = getUIController();
+	const seating = getSeatingController();
 
 	function handleKeydown(e: KeyboardEvent) {
 		if (e.key === 'Escape' && ui.isSettingsOpen) {
@@ -164,7 +162,7 @@
 
 					{#if seating.tableColorMode === 'palette'}
 						<div class="palette-preview" aria-label="Palette preview">
-							{#each TABLE_PALETTE.slice(0, 16) as col}
+							{#each TABLE_PALETTE.slice(0, 16) as col (col)}
 								<span class="palette-dot" style="background-color: {col};" title={col}></span>
 							{/each}
 						</div>

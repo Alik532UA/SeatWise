@@ -20,13 +20,12 @@
 	let cache = $state<ErrorEvent[]>([]);
 
 	$effect(() => {
-		if (isOpen) {
+		if (!isOpen) return;
+		cache = errorLogger.getCache();
+		const unsubscribe = errorLogger.subscribe(() => {
 			cache = errorLogger.getCache();
-			const unsubscribe = errorLogger.subscribe(() => {
-				cache = errorLogger.getCache();
-			});
-			return () => unsubscribe();
-		}
+		});
+		return () => unsubscribe();
 	});
 
 	onDestroy(() => {

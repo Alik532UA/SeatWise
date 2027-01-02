@@ -1,3 +1,4 @@
+import { createContext } from 'svelte';
 import { storage } from '#lib/services/storage.ts';
 
 /**
@@ -55,3 +56,6 @@ export class UIController {
 		this.isSettingsOpen = !this.isSettingsOpen;
 	}
 }
+
+/** get кидає missing_context, якщо провайдер не поставив контекст вище за деревом (SVELTE-CORE § 3.3). */
+export const [getUIController, setUIController] = createContext<UIController>();

@@ -1,7 +1,6 @@
 import { spawnSync } from 'node:child_process';
 
 const COMMAND = 'npm audit --omit=dev --json';
-const THRESHOLD = ['high', 'critical'];
 const ATTEMPTS = 3;
 const PAUSE_MS = 3000;
 const TIMEOUT_MS = 60_000;

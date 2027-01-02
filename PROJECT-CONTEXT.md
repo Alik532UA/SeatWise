@@ -1,6 +1,6 @@
 ---
 Назва: Контекст проєкту SeatWise
-Канон: selection_criteria/v10 та product_criteria/v10
+Канон: selection_criteria/archive/v10 та product_criteria/archive/v10
 Дата оновлення: 2026-11-11
 ---
 

@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { paraglideVitePlugin } from '@inlang/paraglide-js';
 import { defineConfig } from 'vitest/config';
 import { playwright } from '@vitest/browser-playwright';
-import { sveltekit } from '@sveltejs/kit/vite';
+import { sveltekit, type Config as SvelteKitConfig } from '@sveltejs/kit/vite';
 
 const pkg = JSON.parse(readFileSync('./package.json', 'utf8')) as { version: string };
 const basePath = (process.env.BASE_PATH ?? '/SeatWise') as '' | `/${string}`;
@@ -63,19 +63,21 @@ const csp: NonNullable<Parameters<typeof sveltekit>[0]>['csp'] = {
 	}
 };
 
+export const svelteKitConfig = {
+	compilerOptions: {
+		runes: ({ filename }: { filename: string }) =>
+			filename.split(/[/\\]/).includes('node_modules') ? undefined : true
+	},
+	adapter: adapter({ pages: 'build', assets: 'build', fallback }),
+	paths: { base: basePath, relative: false },
+	version: { name: VERSION_NAME, pollInterval: 60_000 },
+	prerender: { entries: ['*'] as Array<'*' | `/${string}`> },
+	csp
+} satisfies SvelteKitConfig;
+
 export default defineConfig({
 	plugins: [
-		sveltekit({
-			compilerOptions: {
-				runes: ({ filename }) =>
-					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
-			},
-			adapter: adapter({ pages: 'build', assets: 'build', fallback }),
-			paths: { base: basePath, relative: false },
-			version: { name: VERSION_NAME, pollInterval: 60_000 },
-			prerender: { entries: ['*'] },
-			csp
-		}),
+		sveltekit(svelteKitConfig),
 		paraglideVitePlugin({ project: './project.inlang', outdir: './src/lib/paraglide' })
 	],
 	define: {

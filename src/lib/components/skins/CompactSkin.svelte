@@ -1,6 +1,5 @@
 <script lang="ts">
-	import { getContext } from 'svelte';
-	import type { SeatingController } from '#lib/controllers/SeatingController.svelte.ts';
+	import { getSeatingController } from '#lib/controllers/SeatingController.svelte.ts';
 	import * as m from '#lib/paraglide/messages.js';
 	import CoverageNote from '#lib/components/ui/CoverageNote.svelte';
 	import NumberStepper from '#lib/components/ui/NumberStepper.svelte';
@@ -13,7 +12,7 @@
 		Users
 	} from 'phosphor-svelte';
 
-	const seating = getContext<SeatingController>('seating');
+	const seating = getSeatingController();
 </script>
 
 <div class="skin-compact" class:has-active-participant={seating.activeParticipantId !== null}>
@@ -128,11 +127,11 @@
 		</div>
 
 		<div class="compact-grid">
-			{#each seating.rounds as round, rIndex}
+			{#each seating.rounds as round, rIndex (rIndex)}
 				<div class="mini-round">
 					<div class="header">R{rIndex + 1}</div>
 					<div class="tables">
-						{#each round as table, tIndex}
+						{#each round as table, tIndex (tIndex)}
 							{#if table.length > 0}
 								<div
 									class="mini-table"
@@ -141,7 +140,7 @@
 								>
 									<span class="t-id">T{seating.getTableLabel(tIndex)}:</span>
 									<span class="t-p">
-										{#each table as person, pIndex}
+										{#each table as person, pIndex (person)}
 											{#if pIndex > 0},
 											{/if}
 											<button
