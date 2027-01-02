@@ -1,7 +1,7 @@
 @import './lib/css/zakon.css';
 
 :root {
-	/* Попередній шрифт. Типовий Zakon перевизначає змінну в lib/css/zakon.css. */
+	/* Типовий шрифт. Увімкнений Zakon перевизначає змінну в lib/css/zakon.css. */
 	--font-main: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 	--bg-primary: #ffffff;
 	--bg-secondary: #f9f9f9;

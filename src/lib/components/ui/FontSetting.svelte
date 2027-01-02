@@ -1,13 +1,25 @@
 <script lang="ts">
-	import { FontController } from '#lib/controllers/FontController.svelte.ts';
+	import { FontController, systemFontName } from '#lib/controllers/FontController.svelte.ts';
 	import * as m from '#lib/paraglide/messages.js';
 
 	const font = new FontController();
+	const baseName = systemFontName();
 </script>
 
 <div class="font-row">
 	<span class="font-label">{m.font()}:</span>
 	<div class="font-control" role="radiogroup" aria-label={m.font()}>
+		<button
+			type="button"
+			class="font-btn"
+			class:active={!font.zakon}
+			onclick={() => font.choose(false)}
+			aria-checked={!font.zakon}
+			role="radio"
+			data-testid="font-default"
+		>
+			{baseName}
+		</button>
 		<button
 			type="button"
 			class="font-btn"
@@ -18,17 +30,6 @@
 			data-testid="font-zakon"
 		>
 			Zakon
-		</button>
-		<button
-			type="button"
-			class="font-btn"
-			class:active={!font.zakon}
-			onclick={() => font.choose(false)}
-			aria-checked={!font.zakon}
-			role="radio"
-			data-testid="font-previous"
-		>
-			{m.font_previous()}
 		</button>
 	</div>
 </div>

@@ -15,9 +15,9 @@
 				if (!meta) return;
 				var data = JSON.parse(meta.getAttribute('content'));
 				try {
-					// Шрифт: типовий Zakon стоїть у CSS без атрибута, тож тут лише відмова.
-					if (localStorage.getItem(data.fontKey) === 'previous') {
-						document.documentElement.setAttribute('data-font', 'previous');
+					// Шрифт: Zakon — за бажанням, атрибут дістає лише той, хто його увімкнув.
+					if (localStorage.getItem(data.fontKey) === 'zakon') {
+						document.documentElement.setAttribute('data-font', 'zakon');
 					}
 				} catch (error) {
 					// log-exempt: first-frame storage can be blocked before the logger loads.

@@ -79,7 +79,7 @@ describe('Security & Storage Isolation (SECURITY-v10 & STORAGE-NAMESPACE-v10)', 
 		expect(dark.attributes.get('color-scheme')).toBe('dark');
 
 		expect(dark.attributes.has('data-font')).toBe(false);
-		expect(run(metadata, 'previous').attributes.get('data-font')).toBe('previous');
+		expect(run(metadata, 'zakon').attributes.get('data-font')).toBe('zakon');
 
 		const invalid = run(metadata, 'constructor');
 		expect(invalid.attributes.has('data-theme')).toBe(false);
